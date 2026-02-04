@@ -23,8 +23,17 @@ function Footer({ theme, themeMode, setThemeMode }) {
                 <div className="footer-grid">
                     {/* Brand Column */}
                     <div className="footer-brand">
-                        <h2>MAHAKALI</h2>
-                        <p className="footer-brand-subtitle">Eco Clean Solution</p>
+                        <div className="footer-brand-header">
+                            <img
+                                src="/main_logo.svg"
+                                alt="MAHAKALI Logo"
+                                className="footer-logo"
+                            />
+                            <div className="footer-brand-text">
+                                <h2>MAHAKALI</h2>
+                                <p className="footer-brand-subtitle">Eco Clean Solution</p>
+                            </div>
+                        </div>
                         <p className="footer-description">
                             The definitive standard in hygiene supply for the Indian commercial sector.
                             Suppliers of DK brand excellence to premium hotels, restaurants, and wholesalers.

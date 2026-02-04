@@ -29,8 +29,10 @@
     *   **Stretch**: Stretching effect when scrolling matches the momentum at the page bottom.
     *   **Bounce Back**: Realistic spring-back animation when scrolling stops.
 *   **Navbar Behavior**:
+    *   **Brand Logo**: SVG logo (`main_logo.svg`) displayed next to brand name with subtle hover scale effect.
     *   Sticky positioning with backdrop blur.
     *   Dynamic height reduction on scroll (compact mode).
+    *   **Dynamic Border-Radius**: Bottom corners smoothly transition to rounded (`var(--radius-xl)`) when scrolled, matching the footer's top corners. Returns to square when at the top of the page.
 
 ### 4. Accessibility (A11y)
 *   **Semantic HTML**: Proper use of `<nav>`, `<main>`, `<footer>`, `<article>`.

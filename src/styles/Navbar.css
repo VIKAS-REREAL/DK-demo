@@ -1,5 +1,6 @@
 /* Navbar Component Styles
    Sticky navigation with scroll behavior
+   Dynamic bottom border-radius when scrolled
    Mobile responsive with hamburger menu */
 
 .navbar {
@@ -11,18 +12,25 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
     z-index: 1000;
-    transition: all var(--transition-base);
+    transition: padding var(--transition-base),
+        box-shadow var(--transition-base),
+        border-bottom-left-radius var(--transition-base),
+        border-bottom-right-radius var(--transition-base);
 }
 
 [data-theme="dark"] .navbar {
     background-color: rgba(17, 33, 24, 0.95);
 }
 
-/* Scroll behavior - reduce height when scrolled */
+/* Scroll behavior - reduce height and add rounded corners when scrolled */
 .navbar.scrolled {
     padding: var(--space-xs) 0;
     box-shadow: var(--shadow-soft);
+    border-bottom-left-radius: var(--radius-xl);
+    border-bottom-right-radius: var(--radius-xl);
 }
 
 .navbar.not-scrolled {
@@ -40,6 +48,23 @@
 
 /* Brand Logo Area */
 .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.navbar-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    transition: transform var(--transition-fast);
+}
+
+.navbar-brand:hover .navbar-logo {
+    transform: scale(1.05);
+}
+
+.navbar-brand-text {
     display: flex;
     flex-direction: column;
     line-height: 1;
@@ -161,6 +186,11 @@
 
     .navbar-hamburger {
         display: flex;
+    }
+
+    .navbar-logo {
+        width: 36px;
+        height: 36px;
     }
 
     .navbar-brand-title {

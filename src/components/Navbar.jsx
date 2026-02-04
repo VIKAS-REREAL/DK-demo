@@ -43,8 +43,15 @@ function Navbar() {
                 <div className="navbar-container">
                     {/* Brand Logo - MAHAKALI must always be dominant */}
                     <Link to="/" className="navbar-brand">
-                        <span className="navbar-brand-title">MAHAKALI</span>
-                        <span className="navbar-brand-subtitle">Eco Clean Solution</span>
+                        <img
+                            src="/main_logo.svg"
+                            alt="MAHAKALI Logo"
+                            className="navbar-logo"
+                        />
+                        <div className="navbar-brand-text">
+                            <span className="navbar-brand-title">MAHAKALI</span>
+                            <span className="navbar-brand-subtitle">Eco Clean Solution</span>
+                        </div>
                     </Link>
 
                     {/* Desktop Menu */}
