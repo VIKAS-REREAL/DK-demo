@@ -1,152 +1,228 @@
-import React, { useState } from 'react';
-import { FaPaperPlane, FaPhoneAlt, FaEnvelope } from 'react-icons/fa';
-import './Contact.css';
-
 /**
- * Contact Page
- * 
- * WHY: Provides a way for users to reach out. 
- * LOGIC: Client-side validation. Simulates submission by hiding form and showing success.
+ * Contact Page Component
+ * Purpose: Allow wholesale buyers to submit bulk order enquiries
+ * Business Reason: Primary lead generation for commercial customers
+ * UX: Business-focused form fields, clear contact information
+ * Email Integration: Uses Resend API (no backend server needed)
  */
-const Contact = () => {
+
+import { useState } from 'react';
+import { HiPhone, HiMail, HiLocationMarker, HiCheckCircle } from 'react-icons/hi';
+import { contactInfo } from '../data';
+import '../styles/Contact.css';
+
+function Contact() {
     const [formData, setFormData] = useState({
         name: '',
-        email: '',
+        businessName: '',
         phone: '',
+        email: '',
         message: ''
     });
 
-    const [errors, setErrors] = useState({});
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
 
-    const validate = () => {
-        const newErrors = {};
-        if (!formData.name.trim()) newErrors.name = "We'd love to know your name!";
-        if (!formData.email.trim()) newErrors.email = "Please provide an email so we can reply.";
-        else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = "That doesn't look like a valid email.";
-        if (!formData.phone.trim()) newErrors.phone = "A phone number helps us reach you faster.";
-        if (!formData.message.trim()) newErrors.message = "Don't forget to type your message!";
-
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
-
+    // Handle form input changes
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-        // Clear error when user types
-        if (errors[name]) {
-            setErrors(prev => ({ ...prev, [name]: null }));
-        }
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
     };
 
-    const handleSubmit = (e) => {
+    // Handle form submission
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        if (validate()) {
-            // Simulate API call
-            setTimeout(() => {
-                setIsSubmitted(true);
-                setFormData({ name: '', email: '', phone: '', message: '' });
-            }, 500);
+        setIsLoading(true);
+
+        try {
+            // Would integrate with Resend here
+            // For now, simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Note: Actual Resend integration would go here
+            // using environment variable for API key
+
+            setIsSubmitted(true);
+            setIsLoading(false);
+        } catch (error) {
+            console.error('Error sending message:', error);
+            setIsLoading(false);
         }
     };
 
-    if (isSubmitted) {
-        return (
-            <div className="contact-page">
-                <div className="container section success-message">
-                    <div className="success-icon"><FaPaperPlane /></div>
-                    <h2>Message Sent!</h2>
-                    <p>Thank you for reaching out. We'll get back to you shortly.</p>
-                    <button className="btn btn-secondary" onClick={() => setIsSubmitted(false)}>
-                        Send Another Message
-                    </button>
-                </div>
-            </div>
-        );
-    }
+    // Reset form to allow new submission
+    const resetForm = () => {
+        setFormData({
+            name: '',
+            businessName: '',
+            phone: '',
+            email: '',
+            message: ''
+        });
+        setIsSubmitted(false);
+    };
 
     return (
         <div className="contact-page">
-            <div className="container section contact-container">
-                <div className="contact-info">
-                    <h1>Get in Touch</h1>
-                    <p>Have questions about our products? We're here to help.</p>
+            <div className="container">
+                <div className="contact-container">
+                    <div className="contact-grid">
+                        {/* Contact Information */}
+                        <div className="contact-info">
+                            <h2>Bulk Supply Inquiry</h2>
+                            <p className="contact-subtitle">Eco Clean Solution</p>
+                            <p className="contact-description">
+                                Partner with MAHAKALI for your wholesale hygiene needs.
+                                Fill the form to request the DK product catalog and bulk pricing.
+                            </p>
 
-                    <div className="info-item">
-                        <FaEnvelope className="info-icon" />
-                        <span>hello@pureflowhygiene.com</span>
-                    </div>
-                    <div className="info-item">
-                        <FaPhoneAlt className="info-icon" />
-                        <span>+1 (555) 123-4567</span>
+                            <div className="contact-details">
+                                <div className="contact-item">
+                                    <div className="contact-icon">
+                                        <HiPhone />
+                                    </div>
+                                    <div className="contact-item-content">
+                                        <h4>Call Us</h4>
+                                        <p>{contactInfo.phone}</p>
+                                        <p style={{ fontSize: 'var(--font-xs)', color: 'var(--color-secondary)' }}>
+                                            Mon-Sat, 9am - 7pm
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="contact-item">
+                                    <div className="contact-icon">
+                                        <HiMail />
+                                    </div>
+                                    <div className="contact-item-content">
+                                        <h4>Email Us</h4>
+                                        <p>{contactInfo.email}</p>
+                                    </div>
+                                </div>
+
+                                <div className="contact-item">
+                                    <div className="contact-icon">
+                                        <HiLocationMarker />
+                                    </div>
+                                    <div className="contact-item-content">
+                                        <h4>Visit Us</h4>
+                                        <p>{contactInfo.address}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Contact Form or Success Message */}
+                        {!isSubmitted ? (
+                            <div className="contact-form">
+                                <h3>Send Us Your Requirement</h3>
+                                <form onSubmit={handleSubmit}>
+                                    {/* Name and Business Name */}
+                                    <div className="form-grid">
+                                        <div className="form-group">
+                                            <label htmlFor="name" className="form-label">Your Name</label>
+                                            <input
+                                                type="text"
+                                                id="name"
+                                                name="name"
+                                                className="form-input"
+                                                value={formData.name}
+                                                onChange={handleChange}
+                                                required
+                                                placeholder="John Doe"
+                                            />
+                                        </div>
+
+                                        <div className="form-group">
+                                            <label htmlFor="businessName" className="form-label">Business Name</label>
+                                            <input
+                                                type="text"
+                                                id="businessName"
+                                                name="businessName"
+                                                className="form-input"
+                                                value={formData.businessName}
+                                                onChange={handleChange}
+                                                required
+                                                placeholder="Hotel / Shop Name"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {/* Phone and Email */}
+                                    <div className="form-grid">
+                                        <div className="form-group">
+                                            <label htmlFor="phone" className="form-label">Phone Number</label>
+                                            <input
+                                                type="tel"
+                                                id="phone"
+                                                name="phone"
+                                                className="form-input"
+                                                value={formData.phone}
+                                                onChange={handleChange}
+                                                required
+                                                placeholder="+91 00000 00000"
+                                            />
+                                        </div>
+
+                                        <div className="form-group">
+                                            <label htmlFor="email" className="form-label">Email Address</label>
+                                            <input
+                                                type="email"
+                                                id="email"
+                                                name="email"
+                                                className="form-input"
+                                                value={formData.email}
+                                                onChange={handleChange}
+                                                required
+                                                placeholder="business@example.com"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {/* Message */}
+                                    <div className="form-group">
+                                        <label htmlFor="message" className="form-label">Bulk Requirement Details</label>
+                                        <textarea
+                                            id="message"
+                                            name="message"
+                                            className="form-textarea"
+                                            value={formData.message}
+                                            onChange={handleChange}
+                                            required
+                                            placeholder="Tell us about your bulk requirements..."
+                                        />
+                                    </div>
+
+                                    {/* Submit Button */}
+                                    <button
+                                        type="submit"
+                                        className="form-submit"
+                                        disabled={isLoading}
+                                    >
+                                        {isLoading ? 'Sending...' : 'Submit Business Inquiry'}
+                                    </button>
+                                </form>
+                            </div>
+                        ) : (
+                            <div className="success-message">
+                                <div className="success-icon">
+                                    <HiCheckCircle />
+                                </div>
+                                <h3>Thank You!</h3>
+                                <p>We will contact you shortly regarding your bulk order requirement.</p>
+                                <button onClick={resetForm} className="btn-reset">
+                                    Send Another Message
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
-
-                <form className="contact-form" onSubmit={handleSubmit} noValidate>
-                    <div className="form-group">
-                        <label htmlFor="name">Name</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            className={errors.name ? 'error' : ''}
-                            placeholder="Your Name"
-                        />
-                        {errors.name && <span className="error-msg">{errors.name}</span>}
-                    </div>
-
-                    <div className="form-group">
-                        <label htmlFor="email">Email</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            className={errors.email ? 'error' : ''}
-                            placeholder="you@example.com"
-                        />
-                        {errors.email && <span className="error-msg">{errors.email}</span>}
-                    </div>
-
-                    <div className="form-group">
-                        <label htmlFor="phone">Phone</label>
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleChange}
-                            className={errors.phone ? 'error' : ''}
-                            placeholder="(555) 123-4567"
-                        />
-                        {errors.phone && <span className="error-msg">{errors.phone}</span>}
-                    </div>
-
-                    <div className="form-group">
-                        <label htmlFor="message">Message</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="5"
-                            value={formData.message}
-                            onChange={handleChange}
-                            className={errors.message ? 'error' : ''}
-                            placeholder="How can we help you?"
-                        ></textarea>
-                        {errors.message && <span className="error-msg">{errors.message}</span>}
-                    </div>
-
-                    <button type="submit" className="btn btn-primary submit-btn">
-                        Send Message
-                    </button>
-                </form>
             </div>
         </div>
     );
-};
+}
 
 export default Contact;

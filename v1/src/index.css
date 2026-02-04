@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  /* Fresh, Nature-Inspired Palette */
+  --primary-green: #386641;
+  /* Strong Forest Green */
+  --secondary-green: #6a994e;
+  /* Fresh Leaf Green */
+  --accent-light: #f2e8cf;
+  /* Warm/Nature White background vibe */
+  --light-green: #e9f5db;
+  /* Very pale green for backgrounds */
+  --nature-white: #ffffff;
+
+  --bg-color: #ffffff;
+  --text-main: #1b4332;
+  /* Very dark green text (softer than black) */
+  --text-muted: #5e6d65;
+
+  --radius-card: 24px;
+  /* Rounded but strong */
+  --radius-btn: 100px;
+  /* Fully rounded pills */
+}
+
+[data-theme='dark'] {
+  --bg-color: #0b1a13;
+  /* Deep Jungle Night */
+  --text-main: #e8f5e9;
+  /* Soft White */
+  --text-muted: #aebcb2;
+  /* Muted Sage */
+  --light-green: #14261d;
+  /* Darker accent for cards */
+  --card-bg: #112118;
+  /* Dark Forest card bg */
+  --accent-light: #1a2f23;
+  --nature-white: #112118;
+}
+
+@layer base {
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .serif-accent {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 md:px-12;
+  }
+
+  /* Buttons */
+  .btn-nature-primary {
+    @apply bg-[var(--primary-green)] text-white px-8 py-4 rounded-full font-bold uppercase tracking-wide text-sm transition-all duration-300 flex items-center justify-center gap-2;
+    box-shadow: 0 10px 25px rgba(56, 102, 65, 0);
+  }
+
+  .btn-nature-primary:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 10px 25px rgba(56, 102, 65, 0.4);
+  }
+
+  .btn-nature-outline {
+    @apply border-2 border-[var(--primary-green)] text-[var(--primary-green)] px-8 py-4 rounded-full font-bold uppercase tracking-wide text-sm hover:bg-[var(--light-green)] transition-all duration-300;
+  }
+
+  /* Cards */
+  .card-nature {
+    @apply bg-[var(--card-bg)] rounded-[var(--radius-card)] overflow-hidden border border-[var(--light-green)] transition-all duration-500;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  }
+
+  .card-nature:hover {
+    box-shadow: 0 20px 40px rgba(56, 102, 65, 0.15);
+  }
+
+  /* Typography */
+  .display-title {
+    @apply font-extrabold text-[var(--primary-green)] leading-[0.9];
+    font-size: clamp(3.5rem, 10vw, 7rem);
+  }
+}

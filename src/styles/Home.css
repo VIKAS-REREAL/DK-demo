@@ -1,0 +1,250 @@
+/* Home Page Styles */
+
+.home {
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding-top: calc(var(--space-3xl) + 60px);
+    /* Account for navbar */
+    padding-bottom: var(--space-3xl);
+    background: linear-gradient(135deg, var(--color-light-green) 0%, var(--color-bg) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 60%;
+    height: 150%;
+    background: var(--color-bg);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background-color: white;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: var(--space-lg);
+}
+
+/* MAHAKALI must be LARGE and dominant */
+.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-md);
+}
+
+/* Eco Clean Solution must be smaller subtitle */
+.hero-subtitle {
+    font-size: var(--font-2xl);
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: var(--space-lg);
+}
+
+.hero-tagline {
+    font-size: var(--font-lg);
+    color: var(--color-muted);
+    margin-bottom: var(--space-xl);
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-image-badge {
+    position: absolute;
+    bottom: var(--space-md);
+    left: var(--space-md);
+    right: var(--space-md);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.hero-image-badge-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--font-xl);
+}
+
+.hero-image-badge-text p:first-child {
+    font-size: var(--font-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+}
+
+.hero-image-badge-text p:last-child {
+    font-size: var(--font-xl);
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+/* Why Choose Us Section */
+.why-section {
+    background-color: var(--color-bg);
+    padding: var(--space-3xl) 0;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--space-2xl);
+}
+
+.section-title {
+    font-size: var(--font-3xl);
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: var(--space-md);
+}
+
+.section-description {
+    font-size: var(--font-lg);
+    color: var(--color-muted);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+}
+
+.feature-card {
+    background-color: var(--color-surface);
+    padding: var(--space-xl);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    transition: all var(--transition-base);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--space-md);
+    background-color: var(--color-light-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-center;
+    color: var(--color-primary);
+    font-size: var(--font-2xl);
+    transition: all var(--transition-base);
+}
+
+.feature-card:hover .feature-icon {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.feature-title {
+    font-size: var(--font-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+}
+
+.feature-description {
+    color: var(--color-muted);
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+
+    .hero {
+        padding-top: calc(var(--space-2xl) + 60px);
+    }
+
+    .hero::before {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}

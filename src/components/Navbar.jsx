@@ -1,121 +1,106 @@
-import React, { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { FaBars, FaTimes, FaSun, FaMoon, FaDesktop } from 'react-icons/fa';
-import { useTheme } from '../context/ThemeContext';
-import './Navbar.css';
-
 /**
  * Navbar Component
- * 
- * WHY: Provides main navigation, brand identity, and theme control.
- * Stuck to top for easy access. Shrinks on scroll to maximize screen space.
- * 
- * WHAT IT SOLVES: 
- * - Navigation between pages
- * - User preference control (Theme)
- * - Mobile responsiveness via hamburger menu
+ * Purpose: Sticky navigation with theme toggle and mobile responsive menu
+ * Features: Scroll behavior (height reduces on scroll), hamburger menu on mobile
+ * Business Reason: Easy navigation for wholesale buyers across all pages
  */
-const Navbar = () => {
-    const { theme, setTheme } = useTheme();
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-    // Handle scroll effect for shrinking navbar
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { HiMenu, HiX, HiSun, HiMoon } from 'react-icons/hi';
+import '../styles/Navbar.css';
+
+function Navbar({ theme, toggleTheme }) {
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const location = useLocation();
+
+    // Scroll behavior: reduce navbar height when user scrolls down
     useEffect(() => {
         const handleScroll = () => {
-            // If user scrolls down more than 50px, reduce navbar height
-            if (window.scrollY > 50) {
-                setIsScrolled(true);
-            } else {
-                setIsScrolled(false);
-            }
+            setIsScrolled(window.scrollY > 50);
         };
 
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Cycle through themes: Light -> Dark -> System -> Light
-    const toggleTheme = () => {
-        if (theme === 'light') setTheme('dark');
-        else if (theme === 'dark') setTheme('system');
-        else setTheme('light');
-    };
+    // Close mobile menu when route changes
+    useEffect(() => {
+        setIsMobileMenuOpen(false);
+    }, [location]);
 
-    // Get icon for current theme
-    const getThemeIcon = () => {
-        if (theme === 'light') return <FaSun />;
-        if (theme === 'dark') return <FaMoon />;
-        return <FaDesktop />; // System
-    };
-
-    // Close mobile menu when a link is clicked
-    const closeMobileMenu = () => setIsMobileOpen(false);
+    const navLinks = [
+        { name: 'Home', path: '/' },
+        { name: 'Products', path: '/products' },
+        { name: 'About', path: '/about' },
+        { name: 'Contact', path: '/contact' }
+    ];
 
     return (
-        <nav className={`navbar ${isScrolled ? 'shrink' : ''}`}>
-            <div className="navbar-container">
-                {/* Brand Logo */}
-                <Link to="/" className="logo" onClick={closeMobileMenu}>
-                    <span>PureFlow</span>
-                </Link>
+        <>
+            <nav className={`navbar ${isScrolled ? 'scrolled' : 'not-scrolled'}`}>
+                <div className="navbar-container">
+                    {/* Brand Logo - MAHAKALI must always be dominant */}
+                    <Link to="/" className="navbar-brand">
+                        <span className="navbar-brand-title">MAHAKALI</span>
+                        <span className="navbar-brand-subtitle">Eco Clean Solution</span>
+                    </Link>
 
-                {/* Desktop & Mobile Navigation Links */}
-                <div className={`nav-links ${isMobileOpen ? 'open' : ''}`}>
-                    <NavLink
-                        to="/"
-                        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                        onClick={closeMobileMenu}
-                    >
-                        Home
-                    </NavLink>
-                    <NavLink
-                        to="/products"
-                        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                        onClick={closeMobileMenu}
-                    >
-                        Products
-                    </NavLink>
-                    <NavLink
-                        to="/about"
-                        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                        onClick={closeMobileMenu}
-                    >
-                        About
-                    </NavLink>
-                    <NavLink
-                        to="/contact"
-                        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                        onClick={closeMobileMenu}
-                    >
-                        Contact
-                    </NavLink>
-                </div>
+                    {/* Desktop Menu */}
+                    <div className="navbar-menu">
+                        <ul className="navbar-links">
+                            {navLinks.map((link) => (
+                                <li key={link.path}>
+                                    <Link
+                                        to={link.path}
+                                        className={`navbar-link ${location.pathname === link.path ? 'active' : ''}`}
+                                        aria-label={`Navigate to ${link.name}`}
+                                    >
+                                        {link.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
 
-                {/* Action Buttons */}
-                <div className="nav-actions">
-                    {/* Theme Toggle */}
+                        {/* Theme Toggle Button */}
+                        <button
+                            onClick={toggleTheme}
+                            className="theme-toggle"
+                            aria-label="Toggle theme"
+                        >
+                            {theme === 'dark' ? <HiSun size={20} /> : <HiMoon size={20} />}
+                        </button>
+                    </div>
+
+                    {/* Mobile Hamburger */}
                     <button
-                        className="theme-toggle"
-                        onClick={toggleTheme}
-                        aria-label={`Current theme: ${theme}. Click to switch.`}
-                        title={`Current theme: ${theme}`}
+                        className="navbar-hamburger"
+                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-label="Toggle mobile menu"
                     >
-                        {getThemeIcon()}
-                    </button>
-
-                    {/* Mobile Menu Toggle */}
-                    <button
-                        className="mobile-toggle"
-                        onClick={() => setIsMobileOpen(!isMobileOpen)}
-                        aria-label="Toggle navigation menu"
-                    >
-                        {isMobileOpen ? <FaTimes /> : <FaBars />}
+                        {isMobileMenuOpen ? <HiX /> : <HiMenu />}
                     </button>
                 </div>
+            </nav>
+
+            {/* Mobile Menu */}
+            <div className={`navbar-mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
+                <ul className="navbar-mobile-links">
+                    {navLinks.map((link) => (
+                        <li key={link.path}>
+                            <Link
+                                to={link.path}
+                                className="navbar-mobile-link"
+                            >
+                                {link.name}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
             </div>
-        </nav>
+        </>
     );
-};
+}
 
 export default Navbar;
