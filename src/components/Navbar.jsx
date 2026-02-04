@@ -1,16 +1,16 @@
 /**
  * Navbar Component
- * Purpose: Sticky navigation with theme toggle and mobile responsive menu
+ * Purpose: Sticky navigation with mobile responsive menu
  * Features: Scroll behavior (height reduces on scroll), hamburger menu on mobile
  * Business Reason: Easy navigation for wholesale buyers across all pages
  */
 
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { HiMenu, HiX, HiSun, HiMoon } from 'react-icons/hi';
+import { HiMenu, HiX } from 'react-icons/hi';
 import '../styles/Navbar.css';
 
-function Navbar({ theme, toggleTheme }) {
+function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const location = useLocation();
@@ -62,15 +62,6 @@ function Navbar({ theme, toggleTheme }) {
                                 </li>
                             ))}
                         </ul>
-
-                        {/* Theme Toggle Button */}
-                        <button
-                            onClick={toggleTheme}
-                            className="theme-toggle"
-                            aria-label="Toggle theme"
-                        >
-                            {theme === 'dark' ? <HiSun size={20} /> : <HiMoon size={20} />}
-                        </button>
                     </div>
 
                     {/* Mobile Hamburger */}

@@ -1,15 +1,21 @@
 /**
  * Footer Component
- * Purpose: Consistent footer across all pages
+ * Purpose: Consistent footer across all pages with theme toggle
  * Business Reason: Provide navigation links and brand reinforcement
- * UX: Dark themed footer with clear sections
+ * UX: Dark themed footer with subtle stretch effect and 3-mode theme toggle
  */
 
 import { Link } from 'react-router-dom';
+import { HiSun, HiMoon, HiDesktopComputer } from 'react-icons/hi';
 import '../styles/Footer.css';
 
-function Footer() {
+function Footer({ theme, themeMode, setThemeMode }) {
     const currentYear = new Date().getFullYear();
+
+    // Handle theme mode change (light, dark, system)
+    const handleThemeChange = (mode) => {
+        setThemeMode(mode);
+    };
 
     return (
         <footer className="footer">
@@ -36,7 +42,7 @@ function Footer() {
                         </ul>
                     </div>
 
-                    {/* Contact Info */}
+                    {/* Contact Info + Theme Toggle */}
                     <div className="footer-section">
                         <h4>Contact</h4>
                         <ul className="footer-links">
@@ -44,6 +50,33 @@ function Footer() {
                             <li>wholesale@mahakali.eco</li>
                             <li>Gujarat, India</li>
                         </ul>
+
+                        {/* Theme Toggle - Small, under address */}
+                        <div className="theme-toggle-wrapper">
+                            <div className="theme-toggle-pill">
+                                <button
+                                    className={`theme-option ${themeMode === 'light' ? 'active' : ''}`}
+                                    onClick={() => handleThemeChange('light')}
+                                    aria-label="Light mode"
+                                >
+                                    <HiSun size={14} />
+                                </button>
+                                <button
+                                    className={`theme-option ${themeMode === 'dark' ? 'active' : ''}`}
+                                    onClick={() => handleThemeChange('dark')}
+                                    aria-label="Dark mode"
+                                >
+                                    <HiMoon size={14} />
+                                </button>
+                                <button
+                                    className={`theme-option ${themeMode === 'system' ? 'active' : ''}`}
+                                    onClick={() => handleThemeChange('system')}
+                                    aria-label="System mode"
+                                >
+                                    <HiDesktopComputer size={14} />
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
