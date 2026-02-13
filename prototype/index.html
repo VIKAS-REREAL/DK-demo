@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahakali Eco-Cleaning</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- Header Section with Glass Effect -->
+    <header class="glass">
+        <div class="logo">
+            <!-- Icon/Text Logo -->
+            <span style="font-size: 2rem; color: #2e7d32;">🌿</span>
+            Mahakali Eco
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('products')">Products</a></li>
+                <li><a href="#" onclick="showSection('about')">About Us</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Home Section -->
+        <section id="home" class="active-section">
+            <h1>Purity for Your Home,<br>Safety for Our Planet</h1>
+            <p>Experience the power of nature with Mahakali's 100% biodegradable, non-toxic cleaning solutions. Safe for
+                kids, pets, and the earth.</p>
+            <button onclick="showSection('products')" class="cta-button">Shop Green Now</button>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" style="display: none;">
+            <h2 class="gradient-text" style="font-size: 2.5rem; text-align: center; margin-bottom: 10px;">Our Green
+                Solutions</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 40px auto; color: #666;">Crafted with organic
+                ingredients and sustainable packaging.</p>
+
+            <div class="product-grid">
+                <!-- Product Card 1 -->
+                <div class="card glass" onclick="showPopup()">
+                    <img src="assets/Bio-Active%20Multi-Cleaner.png" alt="Bio-Active Multi-Cleaner"
+                        onerror="this.parentElement.querySelector('.card-img-placeholder').style.display='flex'; this.style.display='none';">
+                    <div class="card-img-placeholder" style="display: none;">Eco Spray Image</div>
+                    <h3>Bio-Active Multi-Cleaner</h3>
+                    <p>Lemon & Mint infused all-purpose spray. Kills 99.9% of bacteria naturally.</p>
+                    <span class="price">$14.99</span>
+                </div>
+                <!-- Product Card 2 -->
+                <div class="card glass" onclick="showPopup()">
+                    <img src="assets/Bamboo%20Essentials%20Kit.png" alt="Bamboo Essentials Kit"
+                        onerror="this.parentElement.querySelector('.card-img-placeholder').style.display='flex'; this.style.display='none';">
+                    <div class="card-img-placeholder" style="display: none;">Brush Set Image</div>
+                    <h3>Bamboo Essentials Kit</h3>
+                    <p>Zero-waste cleaning brushes with organic fiber bristles and handle.</p>
+                    <span class="price">$24.99</span>
+                </div>
+                <!-- Product Card 3 -->
+                <div class="card glass" onclick="showPopup()">
+                    <img src="assets/Concentrated%20Refills.png" alt="Concentrated Refills"
+                        onerror="this.parentElement.querySelector('.card-img-placeholder').style.display='flex'; this.style.display='none';">
+                    <div class="card-img-placeholder" style="display: none;">Refill Packs Image</div>
+                    <h3>Concentrated Refills</h3>
+                    <p>Plastic-free dissolvable pods. Just add water and clean!</p>
+                    <span class="price">$9.99</span>
+                </div>
+                <!-- Product Card 4 -->
+                <div class="card glass" onclick="showPopup()">
+                    <img src="assets/Pure%20Earth%20Laundry.png" alt="Pure Earth Laundry"
+                        onerror="this.parentElement.querySelector('.card-img-placeholder').style.display='flex'; this.style.display='none';">
+                    <div class="card-img-placeholder" style="display: none;">Laundry Liquid Image</div>
+                    <h3>Pure Earth Laundry</h3>
+                    <p>Hypoallergenic laundry detergent for sensitive skin.</p>
+                    <span class="price">$18.50</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" style="display: none;">
+            <h2 class="gradient-text" style="text-align: center; font-size: 2.5rem;">About Mahakali</h2>
+            <div class="about-content glass">
+                <p><strong>Mahakali Eco Friendly Cleaning Company</strong> was founded on a simple principle: you
+                    shouldn't have to choose between a clean home and a clean environment.</p>
+                <p>Named after the fierce protector goddess, our company fights grime and pollution with equal vigor. We
+                    are dedicated to removing harsh chemicals from households across the globe, replacing them with
+                    plant-based power.</p>
+
+                <h3 style="margin-top: 30px;">Why Choose Us?</h3>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌱</div>
+                        <h4>100% Plant Based</h4>
+                        <p>No synthetic chemicals or fragrances.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🐰</div>
+                        <h4>Cruelty Free</h4>
+                        <p>Never tested on animals. Vegan certified.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">♻️</div>
+                        <h4>Zero Waste</h4>
+                        <p>Biodegradable packaging and refill systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" style="display: none;">
+            <h2 class="gradient-text" style="text-align: center; font-size: 2.5rem;">Join the Green Revolution</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Partner with us or ask a question.</p>
+            <form id="contactForm" class="glass" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Jane Goodall">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="contact@nature.com">
+                </div>
+                <div class="form-group">
+                    <label for="interest">I'm interested in...</label>
+                    <select id="interest" name="interest"
+                        style="width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #c8e6c9;">
+                        <option value="consumer">Buying Products</option>
+                        <option value="wholesale">Wholesale / Retail Partnership</option>
+                        <option value="other">General Inquiry</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required
+                        placeholder="How can we help you clean greener?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" style="width: 100%;">Send Green Message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Mahakali Eco Friendly Cleaning Company. Sustainable & Safe.</p>
+    </footer>
+
+    <!-- Popup Modal -->
+    <div id="popup-overlay" class="overlay" onclick="closePopup()">
+        <div class="popup-content" onclick="event.stopPropagation()">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🌿</div>
+            <h3>Coming Soon</h3>
+            <p>Our online store is currently blooming! Check back soon for the official launch of our eco-products.</p>
+            <button onclick="closePopup()">Okay, I'll wait!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
