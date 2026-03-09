@@ -2,13 +2,40 @@
  * Home Page Component
  * Purpose: Landing page for MAHAKALI Eco Clean Solution
  * Business Reason: First impression for wholesale buyers, builds trust
- * UX: Hero section highlights brand, why choose us section builds credibility
+ * UX: Hero → marquee bar 1 → Why Choose Us → marquee bar 2
  */
 
 import { Link } from 'react-router-dom';
 import { HiShieldCheck, HiTruck } from 'react-icons/hi';
 import { IoLeaf } from 'react-icons/io5';
+import MarqueeBar from '../components/MarqueeBar';
 import '../styles/Home.css';
+
+// ── Marquee content ──────────────────────────────────────────────────────────
+
+const marqueeItemsPrimary = [
+    { icon: '🧴', text: 'DK Brand — Premium Hygiene Products' },
+    { icon: '🌿', text: 'Eco-Certified Formulations' },
+    { icon: '🏨', text: 'Trusted by 5-Star Hotels & Restaurants' },
+    { icon: '🚚', text: 'Nationwide Bulk Delivery' },
+    { icon: '🔬', text: 'Lab-Tested Every Batch' },
+    { icon: '♻️', text: 'Biodegradable & Sustainable' },
+    { icon: '💧', text: 'Floor Cleaner · Bleach · Detergent · Dishwash' },
+    { icon: '⭐', text: 'Wholesale Prices for Commercial Buyers' },
+];
+
+const marqueeItemsAccent = [
+    { icon: '🏭', text: 'GIDC Industrial Area, Gujarat' },
+    { icon: '📦', text: 'Available in 1L & 5L Bulk Packs' },
+    { icon: '🤝', text: 'Reliable B2B Wholesale Partner' },
+    { icon: '🧹', text: 'Toilet Cleaner · Handwash · Bleach · Floor Care' },
+    { icon: '🏅', text: 'ISO Compliant Manufacturing' },
+    { icon: '📞', text: 'Call 72278 88019 for Bulk Orders' },
+    { icon: '🌱', text: 'Non-Toxic & Safe for Daily Use' },
+    { icon: '🇮🇳', text: 'Made in India — Serving Commercial India' },
+];
+
+// ────────────────────────────────────────────────────────────────────────────
 
 function Home() {
     const features = [
@@ -50,8 +77,7 @@ function Home() {
 
                             {/* Tagline focused on wholesale buyers */}
                             <p className="hero-tagline">
-                                Wholesale and retail supplier of professional-grade cleaning products.
-                                Trusted by hotels, restaurants, and commercial buyers nationwide.
+                                Mahakali Eco Clean Solutions is Ahmedabad's trusted supplier of high-quality, eco-friendly home cleaning products — available at the most competitive wholesale and retail prices.
                             </p>
 
                             {/* CTA Buttons */}
@@ -85,6 +111,21 @@ function Home() {
                 </div>
             </section>
 
+            {/* ── Marquee Bar 1 — solid primary, scrolls right-to-left ── */}
+            <MarqueeBar
+                items={marqueeItemsPrimary}
+                speed={35}
+                variant="primary"
+            />
+
+            {/* ── Marquee Bar 2 — light accent, scrolls left-to-right ── */}
+            <MarqueeBar
+                items={marqueeItemsAccent}
+                speed={28}
+                reverse={true}
+                variant="accent"
+            />
+
             {/* Why Choose Us Section */}
             <section className="why-section">
                 <div className="container">
@@ -106,6 +147,22 @@ function Home() {
                     </div>
                 </div>
             </section>
+
+            {/* ── Marquee Bar 3 — dark strip, scrolls right-to-left, after features ── */}
+            <MarqueeBar
+                items={[
+                    { icon: '🧴', text: 'Floor Cleaner' },
+                    { icon: '🧪', text: 'Bleaching Liquid' },
+                    { icon: '👕', text: 'Detergent Liquid' },
+                    { icon: '🚽', text: 'Toilet Cleaner' },
+                    { icon: '🖐️', text: 'Handwash' },
+                    { icon: '🍽️', text: 'Dishwash Liquid' },
+                    { icon: '🌿', text: 'DK Eco Clean Series' },
+                    { icon: '📦', text: 'Available in Bulk' },
+                ]}
+                speed={22}
+                variant="dark"
+            />
         </div>
     );
 }

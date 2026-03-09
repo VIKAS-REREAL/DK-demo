@@ -38,17 +38,23 @@ function Contact() {
         setIsLoading(true);
 
         try {
-            // Would integrate with Resend here
-            // For now, simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            const response = await fetch('/api/send-email', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
 
-            // Note: Actual Resend integration would go here
-            // using environment variable for API key
-
-            setIsSubmitted(true);
-            setIsLoading(false);
+            if (response.ok) {
+                setIsSubmitted(true);
+                setIsLoading(false);
+            } else {
+                throw new Error('Failed to send email');
+            }
         } catch (error) {
             console.error('Error sending message:', error);
+            alert('Failed to send message. Please try again later.');
             setIsLoading(false);
         }
     };
@@ -86,9 +92,10 @@ function Contact() {
                                     </div>
                                     <div className="contact-item-content">
                                         <h4>Call Us</h4>
-                                        <p>{contactInfo.phone}</p>
+                                        <p>{contactInfo.phone1}</p>
+                                        <p>{contactInfo.phone2}</p>
                                         <p style={{ fontSize: 'var(--font-xs)', color: 'var(--color-secondary)' }}>
-                                            Mon-Sat, 9am - 7pm
+                                            Calling Time: {contactInfo.callingTime}
                                         </p>
                                     </div>
                                 </div>
@@ -99,7 +106,7 @@ function Contact() {
                                     </div>
                                     <div className="contact-item-content">
                                         <h4>Email Us</h4>
-                                        <p>{contactInfo.email}</p>
+                                        <p><a href={`mailto:${contactInfo.email}`} style={{ color: 'inherit', textDecoration: 'none' }}>{contactInfo.email}</a></p>
                                     </div>
                                 </div>
 
@@ -108,8 +115,21 @@ function Contact() {
                                         <HiLocationMarker />
                                     </div>
                                     <div className="contact-item-content">
-                                        <h4>Visit Us</h4>
+                                        <h4>Godown Address</h4>
                                         <p>{contactInfo.address}</p>
+                                        <p style={{ fontSize: 'var(--font-xs)', color: 'var(--color-secondary)', marginTop: '4px' }}>
+                                            Shop Time: {contactInfo.shopTime}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="contact-item">
+                                    <div className="contact-icon">
+                                        <HiLocationMarker />
+                                    </div>
+                                    <div className="contact-item-content">
+                                        <h4>Factory Address</h4>
+                                        <p>{contactInfo.factoryAddress}</p>
                                     </div>
                                 </div>
                             </div>

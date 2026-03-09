@@ -1,0 +1,111 @@
+/* MarqueeBar Component Styles
+   Infinite scrolling announcement ticker
+   Palette-aware via CSS variables */
+
+.marquee-bar {
+    width: 100%;
+    overflow: hidden;
+    padding: 14px 0;
+    position: relative;
+    /* Fade edges */
+    -webkit-mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 8%,
+            black 92%,
+            transparent 100%);
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 8%,
+            black 92%,
+            transparent 100%);
+}
+
+/* ── Colour Variants ───────────────────────────────────────── */
+
+/* Primary: solid accent background */
+.marquee-bar--primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* Accent: lighter tinted strip */
+.marquee-bar--accent {
+    background-color: var(--color-light-green);
+    color: var(--color-primary);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Dark: footer-toned strip */
+.marquee-bar--dark {
+    background-color: var(--color-footer-bg);
+    color: var(--color-footer-text);
+}
+
+/* ── Scrolling Track ───────────────────────────────────────── */
+
+.marquee-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: marquee-scroll linear infinite;
+    will-change: transform;
+}
+
+.marquee-track--reverse {
+    animation-name: marquee-scroll-reverse;
+}
+
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marquee-scroll-reverse {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Pause on hover for accessibility */
+.marquee-bar:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* ── Individual Items ──────────────────────────────────────── */
+
+.marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 28px;
+    font-size: var(--font-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.marquee-icon {
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.marquee-text {
+    flex-shrink: 0;
+}
+
+.marquee-divider {
+    font-size: 0.55em;
+    opacity: 0.5;
+    flex-shrink: 0;
+}

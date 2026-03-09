@@ -50,18 +50,51 @@ function closePopup() {
  * Handle Contact Form Submission
  * @param {Event} event - The form submit event
  */
-function handleFormSubmit(event) {
+async function handleFormSubmit(event) {
     // Prevent the default form submission (page reload)
     event.preventDefault();
 
-    // In a real app, we would send data to a server here.
-    // For prototype, just show an alert.
-
     const nameInput = document.getElementById('name');
-    const name = nameInput ? nameInput.value : 'User';
+    const emailInput = document.getElementById('email');
+    const interestInput = document.getElementById('interest');
+    const messageInput = document.getElementById('message');
+    const submitBtn = event.target.querySelector('button[type="submit"]');
 
-    alert(`Thank you, ${name}! Your message has been "sent" (Prototype Simulation).`);
+    const originalBtnText = submitBtn.innerText;
+    submitBtn.innerText = 'Sending...';
+    submitBtn.disabled = true;
 
-    // Reset the form
-    document.getElementById('contactForm').reset();
+    try {
+        // NOTE: If testing locally with Prototype on file://, this might fail without a running server on localhost:3000
+        // Adjust this URL to your deployed Vercel URL or localhost:3000
+        const API_URL = 'http://localhost:3000/api/send-email';
+
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                name: nameInput.value,
+                email: emailInput.value,
+                interest: interestInput.value,
+                message: messageInput.value
+            }),
+        });
+
+        if (response.ok) {
+            alert(`Thank you, ${nameInput.value}! Your message has been sent successfully.`);
+            document.getElementById('contactForm').reset();
+        } else {
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Failed to send email');
+        }
+
+    } catch (error) {
+        console.error('Error sending message:', error);
+        alert('Failed to send message. Ensure your backend is running at http://localhost:3000 or update the API_URL in script.js.');
+    } finally {
+        submitBtn.innerText = originalBtnText;
+        submitBtn.disabled = false;
+    }
 }

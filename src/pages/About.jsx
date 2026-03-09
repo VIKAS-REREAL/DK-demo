@@ -8,20 +8,7 @@
 import '../styles/About.css';
 
 function About() {
-    const values = [
-        {
-            title: "Uncompromising Purity",
-            description: "Every liter of DK solution is batch-tested in controlled environments to guarantee maximum commercial efficacy."
-        },
-        {
-            title: "Commercial Scale",
-            description: "From 1L retail packs to 5L industrial containers, our capacity meets the needs of India's largest hospitality corridors."
-        },
-        {
-            title: "Eco-Core Technology",
-            description: "Our formulas are engineered to be high-impact on dirt but low-impact on water systems and biodiversity."
-        }
-    ];
+
 
     return (
         <div className="about-page">
@@ -29,23 +16,18 @@ function About() {
                 {/* About Hero Section */}
                 <div className="about-hero">
                     <div className="about-content">
-                        <h1>Nature's Power, Commercial Grade</h1>
+                        <h1>Welcome to Mahakali Eco Clean Solutions</h1>
 
                         <p className="about-text">
-                            MAHAKALI Eco Clean Solution was established to bridge the gap between
-                            effective industrial cleaning and environmental stewardship.
+                            At Mahakali Eco Clean Solutions, we believe every home deserves the best — clean, hygienic, and safe living spaces created with products you can trust. Based in Ahmedabad, Gujarat, we are a dedicated manufacturer and supplier of premium eco-friendly home cleaning liquids, proudly serving households, retailers, hotels, and restaurants across the region.
                         </p>
 
                         <p className="about-text">
-                            From our headquarters in Gujarat, we manufacture and distribute the <strong>DK</strong> product
-                            line, ensuring that hotels, restaurants, and wholesalers receive consistent,
-                            high-quality disinfectants and detergents.
+                            We offer wholesale rates for bulk buyers, retailers, and distributors, as well as affordable retail packs for everyday household use. Our products are crafted with eco-conscious formulas — tough on dirt, gentle on the planet, and kind on your pocket.
                         </p>
 
                         <p className="about-text">
-                            Our journey started with a simple belief: hygiene should not come at the cost
-                            of our natural environment. Today, we supply thousands of liters of specialized
-                            cleaning solutions monthly to commercial establishments across western India.
+                            <strong>📍 Located in Ahmedabad, Gujarat — serving customers across the city and beyond.</strong>
                         </p>
                     </div>
 
@@ -53,22 +35,36 @@ function About() {
                         <div className="about-image">
                             <img
                                 src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&q=80&w=1000"
-                                alt="Commercial kitchen hygiene and cleanliness"
+                                alt="Eco-friendly cleaning products Mahakali Ahmedabad"
                             />
                         </div>
                     </div>
                 </div>
 
-                {/* Values Section */}
+                {/* Values Section changed to Products summary */}
                 <div className="values-section">
-                    <h2 className="section-subtitle">Our Commitment</h2>
+                    <h2 className="section-subtitle">Our Core Products</h2>
                     <div className="values-grid">
-                        {values.map((value, index) => (
-                            <div key={index} className="value-item">
-                                <h3>{value.title}</h3>
-                                <p>{value.description}</p>
-                            </div>
-                        ))}
+                        <div className="value-item">
+                            <h3>🧴 Phenyl</h3>
+                            <p>Powerful floor cleaner for sparkling, germ-free surfaces.</p>
+                        </div>
+                        <div className="value-item">
+                            <h3>🫧 Detergent Liquid</h3>
+                            <p>Effective stain removal formula for all fabrics.</p>
+                        </div>
+                        <div className="value-item">
+                            <h3>🍽️ Dishwash Liquid</h3>
+                            <p>Tough grease-cutting action for spotless utensils.</p>
+                        </div>
+                        <div className="value-item">
+                            <h3>🚽 Toilet Cleaner</h3>
+                            <p>Deep-action disinfectant for hygienic bathrooms.</p>
+                        </div>
+                        <div className="value-item">
+                            <h3>🙌 Handwash Liquid</h3>
+                            <p>Gentle yet powerful hand hygiene solution.</p>
+                        </div>
                     </div>
                 </div>
             </div>

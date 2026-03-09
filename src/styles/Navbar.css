@@ -8,7 +8,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: var(--color-navbar-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border);
@@ -17,13 +17,13 @@
     z-index: 1000;
     transition: padding var(--transition-base),
         box-shadow var(--transition-base),
+        background-color var(--transition-base),
+        border-color var(--transition-base),
         border-bottom-left-radius var(--transition-base),
         border-bottom-right-radius var(--transition-base);
 }
 
-[data-theme="dark"] .navbar {
-    background-color: rgba(17, 33, 24, 0.95);
-}
+/* dark mode handled entirely by --color-navbar-bg variable */
 
 /* Scroll behavior - reduce height and add rounded corners when scrolled */
 .navbar.scrolled {

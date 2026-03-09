@@ -8,76 +8,55 @@
 
 /* ============= ROOT VARIABLES ============= */
 :root {
-    /* COLORS - Light Mode */
+    /* Default Palette: GREEN (Light Mode) */
     --color-primary: #386641;
-    /* Forest Green */
     --color-secondary: #6a994e;
-    /* Leaf Green */
     --color-bg: #ffffff;
-    /* Pure White */
     --color-surface: #f9fbf9;
-    /* Off White */
     --color-text: #1b4332;
-    /* Dark Green Text */
     --color-muted: #5e6d65;
-    /* Muted Text */
     --color-border: #e2e8e2;
-    /* Border Color */
     --color-success: #4caf50;
-    /* Success Green */
     --color-light-green: #e9f5db;
-    /* Pale Green BG */
+    /* shadow accent rgb for dynamic shadows */
+    --shadow-accent-rgb: 56, 102, 65;
+    /* footer */
+    --color-footer-bg: #1a2f23;
+    --color-footer-text: #aebcb2;
+    --color-footer-pill: #0d1f16;
+    /* navbar */
+    --color-navbar-bg: rgba(255, 255, 255, 0.92);
 
     /* TYPOGRAPHY */
     --font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-xs: 0.75rem;
-    /* 12px */
     --font-sm: 0.875rem;
-    /* 14px */
     --font-md: 1rem;
-    /* 16px */
     --font-lg: 1.25rem;
-    /* 20px */
     --font-xl: 1.5rem;
-    /* 24px */
     --font-2xl: 2rem;
-    /* 32px */
     --font-3xl: 3rem;
-    /* 48px */
     --font-4xl: 4rem;
-    /* 64px */
 
     /* SPACING */
     --space-xs: 0.5rem;
-    /* 8px */
     --space-sm: 1rem;
-    /* 16px */
     --space-md: 1.5rem;
-    /* 24px */
     --space-lg: 2rem;
-    /* 32px */
     --space-xl: 3rem;
-    /* 48px */
     --space-2xl: 4rem;
-    /* 64px */
     --space-3xl: 6rem;
-    /* 96px */
 
     /* RADIUS */
     --radius-sm: 0.25rem;
-    /* 4px */
     --radius-md: 0.5rem;
-    /* 8px */
     --radius-lg: 1rem;
-    /* 16px */
     --radius-xl: 1.5rem;
-    /* 24px */
     --radius-full: 9999px;
-    /* Pill shape */
 
     /* SHADOWS */
     --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --shadow-hover: 0 8px 24px rgba(56, 102, 65, 0.15);
+    --shadow-hover: 0 8px 24px rgba(var(--shadow-accent-rgb), 0.18);
     --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
 
     /* TRANSITIONS */
@@ -86,7 +65,102 @@
     --transition-slow: 500ms ease;
 }
 
-/* ============= DARK MODE ============= */
+/* =====================================================
+   COLOR PALETTES — Light Mode
+   Applied via data-palette on <html>
+   ===================================================== */
+
+/* --- GREEN (default) --- */
+[data-palette="green"] {
+    --color-primary: #386641;
+    --color-secondary: #6a994e;
+    --color-bg: #ffffff;
+    --color-surface: #f9fbf9;
+    --color-text: #1b4332;
+    --color-muted: #5e6d65;
+    --color-border: #e2e8e2;
+    --color-light-green: #e9f5db;
+    --shadow-accent-rgb: 56, 102, 65;
+    --color-footer-bg: #1a2f23;
+    --color-footer-text: #aebcb2;
+    --color-footer-pill: #0d1f16;
+    --color-navbar-bg: rgba(255, 255, 255, 0.92);
+}
+
+/* --- BLUE --- */
+[data-palette="blue"] {
+    --color-primary: #1565c0;
+    --color-secondary: #42a5f5;
+    --color-bg: #f5f9ff;
+    --color-surface: #eaf2ff;
+    --color-text: #0d2b5e;
+    --color-muted: #5a789e;
+    --color-border: #c8ddf7;
+    --color-light-green: #dceeff;
+    --shadow-accent-rgb: 21, 101, 192;
+    --color-footer-bg: #0a1e3d;
+    --color-footer-text: #90b8dc;
+    --color-footer-pill: #071428;
+    --color-navbar-bg: rgba(234, 242, 255, 0.92);
+}
+
+/* --- ORANGE --- */
+[data-palette="orange"] {
+    --color-primary: #e65100;
+    --color-secondary: #ff9800;
+    --color-bg: #fffaf5;
+    --color-surface: #fff3e0;
+    --color-text: #5c2200;
+    --color-muted: #8d6040;
+    --color-border: #f5dcc8;
+    --color-light-green: #ffe8cc;
+    --shadow-accent-rgb: 230, 81, 0;
+    --color-footer-bg: #2b1500;
+    --color-footer-text: #c49a72;
+    --color-footer-pill: #1a0d00;
+    --color-navbar-bg: rgba(255, 250, 245, 0.92);
+}
+
+/* --- BLACK (monochrome) --- */
+[data-palette="black"] {
+    --color-primary: #1a1a1a;
+    --color-secondary: #555555;
+    --color-bg: #ffffff;
+    --color-surface: #f4f4f4;
+    --color-text: #111111;
+    --color-muted: #888888;
+    --color-border: #e0e0e0;
+    --color-light-green: #ebebeb;
+    --shadow-accent-rgb: 0, 0, 0;
+    --color-footer-bg: #111111;
+    --color-footer-text: #999999;
+    --color-footer-pill: #050505;
+    --color-navbar-bg: rgba(255, 255, 255, 0.92);
+}
+
+/* --- PINK --- */
+[data-palette="pink"] {
+    --color-primary: #c2185b;
+    --color-secondary: #f48fb1;
+    --color-bg: #fff5f8;
+    --color-surface: #fce4ec;
+    --color-text: #5c0025;
+    --color-muted: #9e6070;
+    --color-border: #f5c6d8;
+    --color-light-green: #ffd6e7;
+    --shadow-accent-rgb: 194, 24, 91;
+    --color-footer-bg: #2a0516;
+    --color-footer-text: #c485a0;
+    --color-footer-pill: #18020d;
+    --color-navbar-bg: rgba(255, 245, 248, 0.92);
+}
+
+/* =====================================================
+   COLOR PALETTES — Dark Mode
+   Combined selector: data-theme + data-palette
+   ===================================================== */
+
+/* DARK MODE base (green default) */
 [data-theme="dark"] {
     --color-bg: #0b1a13;
     --color-surface: #112118;
@@ -94,6 +168,91 @@
     --color-muted: #aebcb2;
     --color-border: #1a241a;
     --color-light-green: #14261d;
+}
+
+/* DARK + GREEN */
+[data-theme="dark"][data-palette="green"] {
+    --color-primary: #4caf50;
+    --color-secondary: #81c784;
+    --color-bg: #0b1a13;
+    --color-surface: #112118;
+    --color-text: #e8f5e9;
+    --color-muted: #aebcb2;
+    --color-border: #1a3020;
+    --color-light-green: #14261d;
+    --shadow-accent-rgb: 76, 175, 80;
+    --color-footer-bg: #06100a;
+    --color-footer-text: #8aaa9a;
+    --color-footer-pill: #030a06;
+    --color-navbar-bg: rgba(11, 26, 19, 0.92);
+}
+
+/* DARK + BLUE */
+[data-theme="dark"][data-palette="blue"] {
+    --color-primary: #64b5f6;
+    --color-secondary: #90caf9;
+    --color-bg: #07101e;
+    --color-surface: #0d1d33;
+    --color-text: #e3f2fd;
+    --color-muted: #7fa8cc;
+    --color-border: #152840;
+    --color-light-green: #0d2040;
+    --shadow-accent-rgb: 100, 181, 246;
+    --color-footer-bg: #030810;
+    --color-footer-text: #5a90b8;
+    --color-footer-pill: #01040a;
+    --color-navbar-bg: rgba(7, 16, 30, 0.92);
+}
+
+/* DARK + ORANGE */
+[data-theme="dark"][data-palette="orange"] {
+    --color-primary: #ffb74d;
+    --color-secondary: #ffd54f;
+    --color-bg: #1a0e00;
+    --color-surface: #2a1800;
+    --color-text: #fff3e0;
+    --color-muted: #c8964a;
+    --color-border: #3a2200;
+    --color-light-green: #2e1800;
+    --shadow-accent-rgb: 255, 183, 77;
+    --color-footer-bg: #0d0700;
+    --color-footer-text: #9a7040;
+    --color-footer-pill: #060400;
+    --color-navbar-bg: rgba(26, 14, 0, 0.92);
+}
+
+/* DARK + BLACK (monochrome dark) */
+[data-theme="dark"][data-palette="black"] {
+    --color-primary: #e0e0e0;
+    --color-secondary: #adadad;
+    --color-bg: #0a0a0a;
+    --color-surface: #181818;
+    --color-text: #f5f5f5;
+    --color-muted: #999999;
+    --color-border: #2e2e2e;
+    --color-light-green: #222222;
+    --shadow-accent-rgb: 200, 200, 200;
+    --color-footer-bg: #000000;
+    --color-footer-text: #777777;
+    --color-footer-pill: #0a0a0a;
+    --color-navbar-bg: rgba(10, 10, 10, 0.92);
+}
+
+/* DARK + PINK */
+[data-theme="dark"][data-palette="pink"] {
+    --color-primary: #f48fb1;
+    --color-secondary: #f8bbd0;
+    --color-bg: #1a0710;
+    --color-surface: #2a0f1c;
+    --color-text: #fce4ec;
+    --color-muted: #c4758e;
+    --color-border: #3d1226;
+    --color-light-green: #2d0e1a;
+    --shadow-accent-rgb: 244, 143, 177;
+    --color-footer-bg: #0d0308;
+    --color-footer-text: #a05070;
+    --color-footer-pill: #060102;
+    --color-navbar-bg: rgba(26, 7, 16, 0.92);
 }
 
 /* ============= BASE RESETS ============= */

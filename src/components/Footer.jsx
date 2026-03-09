@@ -1,18 +1,50 @@
 /**
  * Footer Component
- * Purpose: Consistent footer across all pages with theme toggle
+ * Purpose: Consistent footer across all pages with theme toggle + color palette selector
  * Business Reason: Provide navigation links and brand reinforcement
- * UX: Dark themed footer with subtle stretch effect and 3-mode theme toggle
+ * UX: Dark themed footer with subtle stretch effect, 3-mode theme toggle, and 5-color palette picker
  */
 
 import { Link } from 'react-router-dom';
 import { HiSun, HiMoon, HiDesktopComputer } from 'react-icons/hi';
 import '../styles/Footer.css';
 
-function Footer({ theme, themeMode, setThemeMode }) {
+const COLOR_PALETTES = [
+    {
+        id: 'green',
+        label: 'Forest Green',
+        swatch: 'linear-gradient(135deg, #386641 50%, #6a994e 50%)',
+        dot: '#386641',
+    },
+    {
+        id: 'blue',
+        label: 'Ocean Blue',
+        swatch: 'linear-gradient(135deg, #1565c0 50%, #42a5f5 50%)',
+        dot: '#1565c0',
+    },
+    {
+        id: 'orange',
+        label: 'Warm Orange',
+        swatch: 'linear-gradient(135deg, #e65100 50%, #ff9800 50%)',
+        dot: '#e65100',
+    },
+    {
+        id: 'black',
+        label: 'Monochrome',
+        swatch: 'linear-gradient(135deg, #111111 50%, #888888 50%)',
+        dot: '#111111',
+    },
+    {
+        id: 'pink',
+        label: 'Blush Pink',
+        swatch: 'linear-gradient(135deg, #c2185b 50%, #f48fb1 50%)',
+        dot: '#c2185b',
+    },
+];
+
+function Footer({ theme, themeMode, setThemeMode, colorPalette, setColorPalette }) {
     const currentYear = new Date().getFullYear();
 
-    // Handle theme mode change (light, dark, system)
     const handleThemeChange = (mode) => {
         setThemeMode(mode);
     };
@@ -51,16 +83,16 @@ function Footer({ theme, themeMode, setThemeMode }) {
                         </ul>
                     </div>
 
-                    {/* Contact Info + Theme Toggle */}
+                    {/* Contact Info + Controls */}
                     <div className="footer-section">
                         <h4>Contact</h4>
                         <ul className="footer-links">
-                            <li>+91 98765 43210</li>
-                            <li>wholesale@mahakali.eco</li>
-                            <li>Gujarat, India</li>
+                            <li>72278 88019 / 94274 88019</li>
+                            <li>d.kproducts19@gmail.com</li>
+                            <li>Ahmedabad, Gujarat</li>
                         </ul>
 
-                        {/* Theme Toggle - Small, under address */}
+                        {/* Theme Toggle */}
                         <div className="theme-toggle-wrapper">
                             <div className="theme-toggle-pill">
                                 <button
@@ -86,6 +118,27 @@ function Footer({ theme, themeMode, setThemeMode }) {
                                 </button>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                {/* ── Color Palette Selector ── */}
+                <div className="palette-selector-wrapper">
+                    <span className="palette-label">Color Theme</span>
+                    <div className="palette-swatches">
+                        {COLOR_PALETTES.map((p) => (
+                            <button
+                                key={p.id}
+                                className={`palette-swatch ${colorPalette === p.id ? 'active' : ''}`}
+                                style={{ background: p.swatch }}
+                                onClick={() => setColorPalette(p.id)}
+                                aria-label={p.label}
+                                title={p.label}
+                            >
+                                {colorPalette === p.id && (
+                                    <span className="palette-check">✓</span>
+                                )}
+                            </button>
+                        ))}
                     </div>
                 </div>
 

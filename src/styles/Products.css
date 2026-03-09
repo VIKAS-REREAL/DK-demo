@@ -53,7 +53,10 @@
 .product-card {
     background-color: var(--color-surface);
     border-radius: var(--radius-xl);
-    overflow: hidden;
+    overflow: visible;
+    /* allow pills to hang outside the card */
+    position: relative;
+    /* pill anchor */
     border: 1px solid var(--color-border);
     transition: all var(--transition-base);
     box-shadow: var(--shadow-card);
@@ -74,6 +77,9 @@
     justify-content: center;
     padding: var(--space-lg);
     overflow: hidden;
+    /* keep image clipped inside wrapper */
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    /* match card top corners */
 }
 
 .product-image {
@@ -97,6 +103,116 @@
     font-weight: 700;
     padding: 6px 14px;
     border-radius: var(--radius-full);
+    z-index: 2;
+}
+
+/* ── Popularity Pill ────────────────────────────────────────────────────────
+   Pills are children of .product-card (NOT .product-image-wrapper)
+   so they can freely overflow the card boundary.
+
+   --hot  (Most Purchased)  → hangs ABOVE the card's top-right corner
+   --top  (Highly Ordered)  → hangs OUT the card's right side, mid-height
+   ──────────────────────────────────────────────────────────────────────── */
+.popularity-pill {
+    position: absolute;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+
+    /* collapsed = dot */
+    width: 14px;
+    height: 14px;
+    padding: 0;
+
+    transition:
+        width 0.48s cubic-bezier(0.34, 1.46, 0.64, 1),
+        height 0.48s cubic-bezier(0.34, 1.46, 0.64, 1),
+        padding 0.36s ease,
+        gap 0.36s ease,
+        box-shadow 0.36s ease;
+}
+
+/* ── Placement per variant ── */
+
+/* 🔥 Most Purchased — right side, near top */
+.popularity-pill--hot {
+    top: 20px;
+    right: -7px;
+    background: linear-gradient(135deg, #ff4e00, #ff9500);
+}
+
+/* ⭐ Highly Ordered — right side, slightly lower */
+.popularity-pill--top {
+    top: 20px;
+    right: -7px;
+    background: linear-gradient(135deg, #b8860b, #f5d020);
+}
+
+/* Expanded state */
+.popularity-pill--expanded {
+    width: auto;
+    height: 28px;
+    padding: 0 12px 0 8px;
+    gap: 5px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* ── Inner dot ── */
+.popularity-pill__dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    animation: pill-pulse 1.8s ease-in-out infinite;
+    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+}
+
+.popularity-pill--expanded .popularity-pill__dot {
+    width: 6px;
+    height: 6px;
+    animation: none;
+    opacity: 0.65;
+}
+
+@keyframes pill-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.55;
+    }
+}
+
+/* ── Text label ── */
+.popularity-pill__text {
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+        opacity 0.28s ease 0.15s,
+        transform 0.28s ease 0.15s;
+    pointer-events: none;
+}
+
+.popularity-pill--expanded .popularity-pill__text {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
 }
 
 /* Product Content */
@@ -108,7 +224,21 @@
     font-size: var(--font-xl);
     font-weight: 700;
     color: var(--color-text);
+    margin-bottom: 6px;
+}
+
+.product-variant-tag {
+    display: inline-block;
+    background-color: var(--color-light-green);
+    color: var(--color-primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
     margin-bottom: var(--space-xs);
+    border: 1px solid var(--color-border);
 }
 
 .product-description {
@@ -118,6 +248,7 @@
     margin-bottom: var(--space-md);
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }

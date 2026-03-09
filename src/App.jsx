@@ -34,6 +34,7 @@ function ScrollToTop({ lenis }) {
 function App() {
     const [theme, setTheme] = useState('light');
     const [themeMode, setThemeMode] = useState('light');
+    const [colorPalette, setColorPalette] = useState('green');
     const lenisRef = useRef(null);
     const footerRef = useRef(null);
     const stretchAmountRef = useRef(0);
@@ -61,12 +62,21 @@ function App() {
         };
     }, []);
 
-    // Initialize theme from localStorage
+    // Initialize theme and palette from localStorage
     useEffect(() => {
         const savedMode = localStorage.getItem('themeMode') || 'light';
+        const savedPalette = localStorage.getItem('colorPalette') || 'green';
         setThemeMode(savedMode);
         applyTheme(savedMode);
+        setColorPalette(savedPalette);
+        document.documentElement.setAttribute('data-palette', savedPalette);
     }, []);
+
+    const handlePaletteChange = (palette) => {
+        setColorPalette(palette);
+        document.documentElement.setAttribute('data-palette', palette);
+        localStorage.setItem('colorPalette', palette);
+    };
 
     const applyTheme = (mode) => {
         let actualTheme = mode;
@@ -168,6 +178,8 @@ function App() {
                     theme={theme}
                     themeMode={themeMode}
                     setThemeMode={handleThemeModeChange}
+                    colorPalette={colorPalette}
+                    setColorPalette={handlePaletteChange}
                 />
             </div>
         </Router>
