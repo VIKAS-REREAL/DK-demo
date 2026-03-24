@@ -6,7 +6,7 @@
  */
 
 import { Link } from 'react-router-dom';
-import { HiSun, HiMoon, HiDesktopComputer } from 'react-icons/hi';
+import { LuSun, LuMoon, LuMonitor } from 'react-icons/lu';
 import '../styles/Footer.css';
 
 const COLOR_PALETTES = [
@@ -87,8 +87,8 @@ function Footer({ theme, themeMode, setThemeMode, colorPalette, setColorPalette 
                     <div className="footer-section">
                         <h4>Contact</h4>
                         <ul className="footer-links">
-                            <li>72278 88019 / 94274 88019</li>
-                            <li>d.kproducts19@gmail.com</li>
+                            <li>7227888019</li>
+                            <li>dkproducts19@gmail.com</li>
                             <li>Ahmedabad, Gujarat</li>
                         </ul>
 
@@ -100,52 +100,33 @@ function Footer({ theme, themeMode, setThemeMode, colorPalette, setColorPalette 
                                     onClick={() => handleThemeChange('light')}
                                     aria-label="Light mode"
                                 >
-                                    <HiSun size={14} />
+                                    <LuSun size={14} />
                                 </button>
                                 <button
                                     className={`theme-option ${themeMode === 'dark' ? 'active' : ''}`}
                                     onClick={() => handleThemeChange('dark')}
                                     aria-label="Dark mode"
                                 >
-                                    <HiMoon size={14} />
+                                    <LuMoon size={14} />
                                 </button>
                                 <button
                                     className={`theme-option ${themeMode === 'system' ? 'active' : ''}`}
                                     onClick={() => handleThemeChange('system')}
                                     aria-label="System mode"
                                 >
-                                    <HiDesktopComputer size={14} />
+                                    <LuMonitor size={14} />
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                {/* ── Color Palette Selector ── */}
-                <div className="palette-selector-wrapper">
-                    <span className="palette-label">Color Theme</span>
-                    <div className="palette-swatches">
-                        {COLOR_PALETTES.map((p) => (
-                            <button
-                                key={p.id}
-                                className={`palette-swatch ${colorPalette === p.id ? 'active' : ''}`}
-                                style={{ background: p.swatch }}
-                                onClick={() => setColorPalette(p.id)}
-                                aria-label={p.label}
-                                title={p.label}
-                            >
-                                {colorPalette === p.id && (
-                                    <span className="palette-check">✓</span>
-                                )}
-                            </button>
-                        ))}
-                    </div>
-                </div>
+
 
                 {/* Footer Bottom */}
                 <div className="footer-bottom">
                     <p>&copy; {currentYear} MAHAKALI Eco Clean Solution. Brand: DK.</p>
-                    <p>Sustainable cleaning solutions for commercial India</p>
+                    <p>Crafted in Ahmedabad, Gujarat</p>
                 </div>
             </div>
         </footer>

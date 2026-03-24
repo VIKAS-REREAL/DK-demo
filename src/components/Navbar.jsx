@@ -7,7 +7,7 @@
 
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { HiMenu, HiX } from 'react-icons/hi';
+import { LuMenu, LuX } from 'react-icons/lu';
 import '../styles/Navbar.css';
 
 function Navbar() {
@@ -77,13 +77,20 @@ function Navbar() {
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         aria-label="Toggle mobile menu"
                     >
-                        {isMobileMenuOpen ? <HiX /> : <HiMenu />}
+                        {isMobileMenuOpen ? null : <LuMenu />}
                     </button>
                 </div>
             </nav>
 
             {/* Mobile Menu */}
             <div className={`navbar-mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
+                <button
+                    className="navbar-mobile-close"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    aria-label="Close menu"
+                >
+                    <LuX />
+                </button>
                 <ul className="navbar-mobile-links">
                     {navLinks.map((link) => (
                         <li key={link.path}>

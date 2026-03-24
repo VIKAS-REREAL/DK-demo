@@ -6,7 +6,7 @@
  */
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { HiX, HiChevronLeft, HiChevronRight, HiCheck } from 'react-icons/hi';
+import { LuX, LuChevronLeft, LuChevronRight, LuCheck } from 'react-icons/lu';
 import { Link } from 'react-router-dom';
 import '../styles/ProductModal.css';
 
@@ -112,6 +112,7 @@ function ProductModal({ product, isOpen, onClose, cardRect }) {
             <div
                 className={`modal-content ${animationPhase}`}
                 ref={modalRef}
+                data-lenis-prevent="true"
             >
                 {/* Close Button */}
                 <button
@@ -119,7 +120,7 @@ function ProductModal({ product, isOpen, onClose, cardRect }) {
                     onClick={handleClose}
                     aria-label="Close modal"
                 >
-                    <HiX size={20} />
+                    <LuX size={20} />
                 </button>
 
                 {/* Image Carousel */}
@@ -139,14 +140,14 @@ function ProductModal({ product, isOpen, onClose, cardRect }) {
                                     onClick={prevImage}
                                     aria-label="Previous image"
                                 >
-                                    <HiChevronLeft size={24} />
+                                    <LuChevronLeft size={24} />
                                 </button>
                                 <button
                                     className="carousel-btn carousel-next"
                                     onClick={nextImage}
                                     aria-label="Next image"
                                 >
-                                    <HiChevronRight size={24} />
+                                    <LuChevronRight size={24} />
                                 </button>
                             </>
                         )}
@@ -191,7 +192,7 @@ function ProductModal({ product, isOpen, onClose, cardRect }) {
                             <ul className="features-list">
                                 {product.features.slice(0, 3).map((feature, index) => (
                                     <li key={index}>
-                                        <HiCheck className="check-icon" />
+                                        <LuCheck className="check-icon" />
                                         <span>{feature}</span>
                                     </li>
                                 ))}

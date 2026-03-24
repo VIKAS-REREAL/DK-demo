@@ -1,151 +1,613 @@
-/* Home Page Styles */
+/* Home Page Styles
+   Reveal Grid Hero + Trust Strip + Why Section + CTA Banner */
+
+/* ── Grain texture overlay ── */
+.hero-noise {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 1;
+}
 
 .home {
     min-height: 100vh;
 }
 
-/* Hero Section */
+/* ───────────────────────────────────────────────────
+   HERO — Reveal Grid
+   ─────────────────────────────────────────────────── */
 .hero {
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
-    padding-top: calc(var(--space-3xl) + 60px);
-    /* Account for navbar */
-    padding-bottom: var(--space-3xl);
-    background: linear-gradient(135deg, var(--color-light-green) 0%, var(--color-bg) 100%);
+    min-height: 100vh;
+    background-color: var(--color-bg);
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.hero::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 60%;
-    height: 150%;
-    background: var(--color-bg);
-    border-radius: 50%;
-    z-index: 0;
-}
-
-.hero-container {
+.hero-grid {
     position: relative;
+    z-index: 2; /* Keep typography above the green panel if they ever meet */
+    display: grid;
+    /* Grid no longer manages the panel, just reserving empty space for it */
+    grid-template-columns: 60% 40%; 
+    grid-template-rows: auto;
+    align-items: stretch;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px var(--space-2xl) 40px;
+    width: 100%;
+    min-height: 100vh;
+    pointer-events: none; /* Text container won't block clicks on product panel underneath */
+}
+
+/* ── Left Column: Text ── */
+.hero-text-col {
+    padding-right: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    pointer-events: auto; /* re-enable clicks for text and buttons */
+}
+
+.hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--color-gold);
+    margin-bottom: var(--space-sm);
+    display: block;
+    opacity: 0;
+    animation: fadeUpIn 0.7s ease-out 0.1s forwards;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 7vw, 7.5rem); /* Scaled down slightly to stay strictly in its column */
+    font-weight: 900;
+    color: var(--color-primary);
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    margin-bottom: var(--space-md);
+    display: block;
+    width: 100%;
+    opacity: 0;
+    animation: fadeUpIn 0.7s ease-out 0.2s forwards;
+
+    /* Architectural 3D depth shadow */
+    text-shadow: 
+        1px 1px 0px rgba(0, 0, 0, 0.05),
+        2px 2px 0px rgba(0, 0, 0, 0.05),
+        3px 3px 0px rgba(0, 0, 0, 0.05),
+        0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.hero-category-chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUpIn 0.7s ease-out 0.35s forwards;
+}
+
+.hero-chip {
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 14px;
+    border-radius: var(--radius-full);
+}
+
+.hero-subtitle-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+}
+
+
+
+.hero-subtitle-row--bottom {
+    margin-top: calc(-1 * var(--space-xs));
+    margin-bottom: var(--space-md);
+    animation: fadeUpIn 0.7s ease-out 0.3s forwards;
+}
+
+.hero-subtitle-line {
+    width: 3px;
+    height: 2em;
+    background-color: var(--color-gold);
+    flex-shrink: 0;
+}
+
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--color-secondary);
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+}
+
+.hero-tagline {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--color-text);
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: var(--space-xl);
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUpIn 0.7s ease-out 0.45s forwards;
+
+    /* Layered 3D depth + soft back shadow */
+    text-shadow: 
+        0.5px 0.5px 0px rgba(255,255,255,0.8),
+        1px 1px 0px rgba(0,0,0,0.04),
+        1.5px 1.5px 0px rgba(0,0,0,0.04),
+        0 12px 24px rgba(0,0,0,0.12);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUpIn 0.7s ease-out 0.6s forwards;
+}
+
+.hero-btn-primary {
+    padding: 14px 36px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.hero-btn-icon {
+    margin-left: 8px;
+    font-size: 1.2em;
+}
+
+.hero-trust-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeUpIn 0.7s ease-out 0.6s forwards;
+}
+
+.hero-trust-dot {
+    color: var(--color-success);
+    font-size: 10px;
+    line-height: 1;
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+}
+
+.hero-trust-text {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: var(--color-muted);
+}
+
+@keyframes fadeUpIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Right Column: Green Product Panel ── */
+.hero-product-panel {
+    /* Since it rests in .hero, it will bleed perfectly to the right */
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    width: 45vw; /* Fixed relative to viewport to completely eliminate full right spacing */
+    background-color: var(--color-primary);
+    border-radius: 40px 0 0 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    animation: panelSlideIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
     z-index: 1;
+}
+
+@keyframes panelSlideIn {
+    from { transform: translateX(60px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* ── REFINED MASONRY/CARD LAYOUT ── */
+/* This cleanly handles rectangular product shots. */
+.hero-product-stack {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden; /* Keep cards clipped inside the panel while dragging */
+}
+
+.hero-bottle-group {
+    position: absolute;
+    background-color: transparent;
+    user-select: none;          /* Prevent text/image selection on drag */
+    -webkit-user-select: none;
+    will-change: transform;     /* Promote to GPU layer for smooth dragging */
+}
+
+/* Clean, bright, legible floating labels */
+.hero-product-label {
+    background: #f8f6f1; /* Ivory */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    padding: 6px 16px;
+    color: var(--color-primary); /* Dark text for contrast */
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    position: absolute;
+    bottom: -15px; /* Pinned cleanly to the bottom edge */
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+.hero-bottle {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    border: 6px solid #f8f6f1; /* Crisp white/ivory border creates a polaroid/card look */
+    background-color: #f8f6f1;
+}
+
+/* Center Bottle - Big & Front */
+.hero-bottle-group--center {
+    width: 60%;
+    aspect-ratio: 1; /* Squarish crop looks very deliberate and modern */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* ensure perfect center regardless of animation finish */
+    z-index: 3;
+    opacity: 0;
+    animation: cardUpCenter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+
+@keyframes cardUpCenter {
+    from { transform: translate(-50%, -30%); opacity: 0; }
+    to { transform: translate(-50%, -50%); opacity: 1; }
+}
+
+/* Left Bottle - Behind & Top */
+.hero-bottle-group--left {
+    width: 45%;
+    aspect-ratio: 1;
+    top: 15%;
+    left: 8%; /* Perfectly balanced now that right text is removed */
+    z-index: 1;
+    opacity: 0;
+    animation: cardUpLeft 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes cardUpLeft {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 0.95; }
+}
+
+/* Right Bottle - Behind & Bottom */
+.hero-bottle-group--right {
+    width: 45%;
+    aspect-ratio: 4/5;
+    bottom: 25%;
+    right: 8%; /* Perfectly balanced now that right text is removed */
+    z-index: 2;
+    opacity: 0;
+    animation: cardUpRight 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+
+@keyframes cardUpRight {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 0.95; }
+}
+
+/* Floating Stats Ticker at bottom */
+.hero-panel-ticker {
+    background: rgba(var(--color-ink-rgb), 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 12px 28px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: max-content;
+    margin: 0 auto;
+    z-index: 10;
+    position: absolute;
+    bottom: 30px; /* Float above the bottom edge */
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.hero-panel-ticker span {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.hero-ticker-divider {
+    width: 1px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.hero-separator {
+    display: none;
+}
+
+/* Mobile Adjustments for hero section included underneath */
+@media (max-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto; /* removed empty bottom row */
+        padding: 100px var(--space-md) 0;
+        min-height: auto;
+        margin-bottom: 2rem; /* Add breathing room before the panel */
+    }
+
+    .hero-product-panel {
+        position: relative;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: calc(100% + 2 * var(--space-md));
+        margin-left: calc(-1 * var(--space-md));
+        border-radius: 32px 32px 0 0;
+        height: 55vh;
+        opacity: 1;
+        transform: none;
+        animation: none;
+        margin-top: 0; /* Let flex/docs flow handle it */
+        overflow: hidden; /* Prevent horizontal overflow from cards going slightly out */
+    }
+    
+    .hero-title {
+        font-size: clamp(2.2rem, 10vw, 3.5rem);
+        line-height: 1;
+        word-break: break-word;
+    }
+
+    .hero-text-col {
+        padding-right: 0;
+    }
+
+    .hero-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        width: auto;
+        flex: 1 1 130px;
+        justify-content: center;
+        padding: 12px 20px;
+        font-size: 0.8rem;
+    }
+
+    /* Stack beautifully down to mobile */
+    .hero-bottle-group--center {
+        width: 50%; /* scaled specifically for mobile */
+        left: 50%;
+        top: 45%;
+        transform: translate(-50%, -50%); /* ensure perfect absolute center */
+        animation: none; opacity: 1;
+    }
+
+    .hero-bottle-group--left {
+        width: 38%;
+        top: 10%;
+        left: 5%;
+        transform: translateY(0); /* remove translate offsets */
+        animation: none; opacity: 1;
+    }
+
+    .hero-bottle-group--right {
+        width: 38%;
+        bottom: 22%;
+        right: 5%;
+        transform: translateY(0);
+        animation: none; opacity: 1;
+    }
+
+    .hero-product-label {
+        font-size: 0.5rem; /* smaller label for phone */
+        padding: 4px 10px;
+        bottom: -10px;
+        white-space: normal;
+        text-align: center;
+        width: max-content;
+        max-width: 90%;
+    }
+
+    .hero-panel-ticker {
+        width: 85%; /* span mostly full width inside panel */
+        bottom: 20px;
+        padding: 12px 16px;
+        border-radius: var(--radius-xl);
+        flex-direction: column; /* Stack stats on phone */
+        gap: 6px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .hero-ticker-divider {
+        display: none; /* Hide vertical line when stacked */
+    }
+}
+
+/* ───────────────────────────────────────────────────
+   TRUST STRIP
+   ─────────────────────────────────────────────────── */
+.trust-strip {
+    background-color: var(--color-trust-strip-bg);
+    padding: var(--space-xl) 0;
+}
+
+.trust-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.trust-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    padding: 0 var(--space-md);
+}
+
+.trust-value {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.trust-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.trust-divider {
+    width: 1px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.15);
+    flex-shrink: 0;
+}
+
+/* ───────────────────────────────────────────────────
+   VISIT OUR SHOP SECTION
+   ─────────────────────────────────────────────────── */
+.visit-shop {
+    padding: var(--space-3xl) 0;
+    background-color: var(--color-surface);
+}
+
+.visit-shop-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-3xl);
     align-items: center;
 }
 
-.hero-content {
-    max-width: 600px;
-}
-
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    background-color: white;
-    padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-full);
-    font-size: var(--font-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-primary);
-    box-shadow: var(--shadow-soft);
-    margin-bottom: var(--space-lg);
-}
-
-/* MAHAKALI must be LARGE and dominant */
-.hero-title {
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 800;
-    color: var(--color-primary);
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-md);
-}
-
-/* Eco Clean Solution must be smaller subtitle */
-.hero-subtitle {
-    font-size: var(--font-2xl);
-    font-weight: 600;
-    color: var(--color-secondary);
-    margin-bottom: var(--space-lg);
-}
-
-.hero-tagline {
-    font-size: var(--font-lg);
-    color: var(--color-muted);
-    margin-bottom: var(--space-xl);
-    line-height: 1.8;
-}
-
-.hero-buttons {
+.visit-shop-info {
     display: flex;
+    flex-direction: column;
     gap: var(--space-md);
-    flex-wrap: wrap;
+    align-items: flex-start;
 }
 
-.hero-image {
+.shop-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-family: var(--font-body);
+    font-size: var(--font-md);
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+}
+
+.visit-shop-visual {
     position: relative;
-    aspect-ratio: 1;
     border-radius: var(--radius-xl);
     overflow: hidden;
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow-xl);
 }
 
-.hero-image img {
+.shop-map-card {
+    position: relative;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+}
+
+.shop-map-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.hero-image-badge {
+.map-overlay {
     position: absolute;
     bottom: var(--space-md);
     left: var(--space-md);
-    right: var(--space-md);
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: var(--space-md);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-}
-
-.hero-image-badge-icon {
-    width: 48px;
-    height: 48px;
-    background-color: var(--color-primary);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background-color: var(--color-ink);
     color: white;
-    font-size: var(--font-xl);
-}
-
-.hero-image-badge-text p:first-child {
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
     font-size: var(--font-xs);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-muted);
+    letter-spacing: 0.1em;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.hero-image-badge-text p:last-child {
-    font-size: var(--font-xl);
-    font-weight: 800;
-    color: var(--color-primary);
+@media (max-width: 968px) {
+    .visit-shop-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
 }
 
-/* Why Choose Us Section */
+/* ───────────────────────────────────────────────────
+   WHY CHOOSE US SECTION
+   ─────────────────────────────────────────────────── */
 .why-section {
     background-color: var(--color-bg);
     padding: var(--space-3xl) 0;
@@ -158,49 +620,53 @@
 }
 
 .section-title {
+    font-family: var(--font-display);
     font-size: var(--font-3xl);
-    font-weight: 800;
+    font-weight: 700;
     color: var(--color-primary);
     margin-bottom: var(--space-md);
 }
 
 .section-description {
+    font-family: var(--font-body);
     font-size: var(--font-lg);
     color: var(--color-muted);
 }
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: var(--space-lg);
 }
 
+/* Feature Card — tall rectangle with 3px top gold border */
 .feature-card {
-    background-color: var(--color-surface);
-    padding: var(--space-xl);
+    background-color: var(--color-surface-raised);
+    padding: var(--space-xl) var(--space-lg);
     border-radius: var(--radius-xl);
     border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-gold);
     box-shadow: var(--shadow-card);
-    text-align: center;
-    transition: all var(--transition-base);
+    transition: box-shadow var(--transition-base), border-color var(--transition-base);
+    position: relative;
 }
 
 .feature-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow-card-hover), inset 3px 0 0 var(--color-gold);
+    border-top-color: transparent;
 }
 
 .feature-icon {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto var(--space-md);
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--space-md);
     background-color: var(--color-light-green);
-    border-radius: 50%;
+    border-radius: 12px;
     display: flex;
     align-items: center;
-    justify-center;
+    justify-content: center;
     color: var(--color-primary);
-    font-size: var(--font-2xl);
+    font-size: 24px;
     transition: all var(--transition-base);
 }
 
@@ -210,41 +676,125 @@
 }
 
 .feature-title {
-    font-size: var(--font-xl);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
     font-weight: 700;
     margin-bottom: var(--space-sm);
     color: var(--color-text);
 }
 
 .feature-description {
+    font-family: var(--font-body);
     color: var(--color-muted);
     line-height: 1.7;
+    font-size: var(--font-sm);
 }
 
-/* Responsive */
+/* ───────────────────────────────────────────────────
+   CTA BANNER
+   ─────────────────────────────────────────────────── */
+.cta-banner {
+    background: radial-gradient(ellipse at 0% 0%, rgba(var(--shadow-accent-rgb), 0.15) 0%, transparent 60%),
+                var(--color-ink);
+    padding: var(--space-3xl) 0;
+    margin-top: var(--space-3xl);
+    margin-bottom: var(--space-3xl); /* separated from footer */
+    margin-left: var(--space-xl);
+    margin-right: var(--space-xl);
+    border-radius: var(--radius-xl);
+}
+
+.cta-banner-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.cta-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-gold);
+    display: block;
+}
+
+.cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.cta-body {
+    font-family: var(--font-body);
+    font-size: var(--font-md);
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: var(--font-md);
+    padding: 16px 48px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    transition: all var(--transition-base);
+    margin-top: var(--space-sm);
+}
+
+.cta-btn:hover {
+    box-shadow: var(--shadow-gold);
+    transform: scale(1.03);
+    color: var(--color-ink);
+}
+
+/* ───────────────────────────────────────────────────
+   RESPONSIVE
+   ─────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-    .hero-container {
-        grid-template-columns: 1fr;
-        gap: var(--space-xl);
+    .trust-strip-inner {
+        flex-wrap: wrap;
+        gap: var(--space-lg);
+        padding: 0 var(--space-md);
     }
 
-    .hero {
-        padding-top: calc(var(--space-2xl) + 60px);
+    .trust-stat {
+        flex: 0 0 calc(50% - var(--space-md));
     }
 
-    .hero::before {
+    .trust-divider {
         display: none;
     }
 
-    .hero-title {
-        font-size: clamp(2.5rem, 12vw, 4rem);
+    .features-grid {
+        grid-template-columns: 1fr;
     }
 
-    .hero-buttons {
-        flex-direction: column;
+    .cta-banner {
+        margin-top: var(--space-xl);
+        margin-bottom: var(--space-xl);
+        margin-left: var(--space-md);
+        margin-right: var(--space-md);
+        border-radius: var(--radius-xl);
     }
 
-    .hero-buttons .btn {
-        width: 100%;
+    .cta-banner-inner {
+        padding: 0 var(--space-md);
     }
 }

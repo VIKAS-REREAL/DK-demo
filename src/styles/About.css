@@ -1,29 +1,109 @@
-/* About Page Styles */
+/* About Page Styles — Editorial with hero band and lifted image */
 
 .about-page {
     min-height: 100vh;
-    padding-top: calc(var(--space-3xl) + 80px);
     padding-bottom: var(--space-3xl);
+    background-color: var(--color-bg);
 }
 
+.about-hero-band {
+    background-color: var(--color-primary);
+    padding-top: calc(85px + var(--space-md));
+    padding-bottom: var(--space-2xl);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Progressive blur gradient top overlay for Navbar visibility */
+.about-hero-band::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px; /* covers 80px navbar + fade space */
+    background: linear-gradient(to bottom, var(--color-bg) 50%, transparent 10%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Progressive blur gradient bottom overlay */
+.about-hero-band::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(to top, var(--color-bg) 30%, transparent 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    mask-image: linear-gradient(to top, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 30%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Elevate text above the gradient mask */
+.about-hero-band .container {
+    position: relative;
+    z-index: 2;
+}
+
+.about-hero-band-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding: 0 var(--space-xl);
+}
+
+.about-hero-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    color: #f8f6f1;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.about-hero-sub {
+    font-family: var(--font-body);
+    font-size: var(--font-lg);
+    color: rgba(248, 246, 241, 0.75);
+    line-height: 1.7;
+}
+
+.about-gold-line {
+    height: 0px;
+    background: var(--color-gold);
+}
+
+/* ── Two-column content area ── */
 .about-hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-3xl);
     align-items: center;
-    margin-bottom: var(--space-3xl);
+    padding: var(--space-3xl) 0 var(--space-3xl);
 }
 
-.about-content h1 {
-    font-size: var(--font-3xl);
-    font-weight: 800;
-    color: var(--color-primary);
-    margin-bottom: var(--space-lg);
-    line-height: 1.2;
+/* Leading paragraph treatment */
+.about-text--lead {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--color-text);
+    line-height: 1.9;
+    margin-bottom: var(--space-md);
 }
 
 .about-text {
-    font-size: var(--font-lg);
+    font-family: var(--font-body);
+    font-size: var(--font-md);
     color: var(--color-muted);
     line-height: 1.8;
     margin-bottom: var(--space-md);
@@ -34,14 +114,28 @@
     font-weight: 700;
 }
 
+/* ── Image with stacked depth effect ── */
 .about-image-container {
     position: relative;
+    padding: 16px 0 0 16px;
+}
+
+/* The backdrop div — offset shadow layer */
+.about-image-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 16px;
+    bottom: 16px;
+    background-color: var(--color-light-green);
+    border-radius: var(--radius-xl);
 }
 
 .about-image {
+    position: relative;
     border-radius: var(--radius-xl);
     overflow: hidden;
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow-product);
 }
 
 .about-image img {
@@ -50,53 +144,106 @@
     display: block;
 }
 
-/* Values Section */
+/* ── Values Section — 5-column icon grid ── */
 .values-section {
-    background-color: var(--color-surface);
+    background-color: var(--color-surface-raised);
     padding: var(--space-2xl);
     border-radius: var(--radius-xl);
     border: 1px solid var(--color-border);
+    margin-bottom: var(--space-2xl);
 }
 
 .values-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-xl);
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-lg);
     margin-top: var(--space-2xl);
 }
 
 .value-item {
-    padding-top: var(--space-md);
-    border-top: 4px solid var(--color-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-sm);
+}
+
+/* 64×64 circle icon */
+.value-icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-light-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    font-size: 28px;
+    transition: all var(--transition-base);
+    flex-shrink: 0;
+}
+
+.value-item:hover .value-icon-circle {
+    background-color: var(--color-primary);
+    color: white;
 }
 
 .value-item h3 {
-    font-size: var(--font-xl);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
     font-weight: 700;
     color: var(--color-text);
-    margin-bottom: var(--space-sm);
+    margin: 0;
 }
 
 .value-item p {
+    font-family: var(--font-body);
     color: var(--color-muted);
-    line-height: 1.7;
+    line-height: 1.6;
+    font-size: var(--font-sm);
+    margin: 0;
 }
 
 .section-subtitle {
+    font-family: var(--font-display);
     text-align: center;
     font-size: var(--font-2xl);
     font-weight: 700;
     color: var(--color-primary);
     margin-bottom: var(--space-md);
+    letter-spacing: -0.02em;
 }
 
+/* ── Responsive ── */
 @media (max-width: 768px) {
+    .about-hero-band-inner {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+        padding: 0 var(--space-md);
+    }
+
     .about-hero {
         grid-template-columns: 1fr;
         gap: var(--space-xl);
     }
 
-    .about-page {
-        padding-top: calc(var(--space-2xl) + 80px);
+    .about-page .container .about-hero {
+        padding: var(--space-2xl) 0;
+    }
+
+    .about-image-container {
+        order: -1;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid .value-item:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .values-section {
+        padding: var(--space-lg);
     }
 }

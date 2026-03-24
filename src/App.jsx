@@ -33,8 +33,8 @@ function ScrollToTop({ lenis }) {
 
 function App() {
     const [theme, setTheme] = useState('light');
-    const [themeMode, setThemeMode] = useState('light');
-    const [colorPalette, setColorPalette] = useState('green');
+    const [themeMode, setThemeMode] = useState('system');
+    const [colorPalette, setColorPalette] = useState('blue');
     const lenisRef = useRef(null);
     const footerRef = useRef(null);
     const stretchAmountRef = useRef(0);
@@ -64,12 +64,12 @@ function App() {
 
     // Initialize theme and palette from localStorage
     useEffect(() => {
-        const savedMode = localStorage.getItem('themeMode') || 'light';
-        const savedPalette = localStorage.getItem('colorPalette') || 'green';
+        const savedMode = localStorage.getItem('themeMode') || 'system';
+        const overridePalette = 'blue'; // user explicitly asked for blue only
         setThemeMode(savedMode);
         applyTheme(savedMode);
-        setColorPalette(savedPalette);
-        document.documentElement.setAttribute('data-palette', savedPalette);
+        setColorPalette(overridePalette);
+        document.documentElement.setAttribute('data-palette', overridePalette);
     }, []);
 
     const handlePaletteChange = (palette) => {
@@ -164,7 +164,7 @@ function App() {
     }, []);
 
     return (
-        <Router>
+        <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <ScrollToTop lenis={lenisRef.current} />
             <div className="app">
                 <Navbar />

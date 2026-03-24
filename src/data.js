@@ -313,12 +313,10 @@ export const products = [
  * Company Contact Information
  */
 export const contactInfo = {
-    phone1: "+91 72278 88019",
-    phone2: "+91 94274 88019",
-    phone: "+91 9427488019", // Default fallback
+    phone1: "7227888019",
+    phone: "7227888019", // Default fallback
     email: "dkproducts19@gmail.com",
     address: "Shop No. A/16, Shayona Greens, Nr. Setu Vatika, Gota, Ahmedabad, Gujarat, 382481",
-    factoryAddress: "Survey 164, Bileswarpura, Ta Kalol, Dist. Gandhinagar - 382729",
     callingTime: "10 am to 7 pm",
     shopTime: "10 am - 1 pm, 5 pm - 8 pm"
 };

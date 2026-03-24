@@ -1,11 +1,10 @@
-/* MarqueeBar Component Styles
+/* MarqueeBar Component Styles — Redesigned
    Infinite scrolling announcement ticker
    Palette-aware via CSS variables */
 
 .marquee-bar {
     width: 100%;
     overflow: hidden;
-    padding: 14px 0;
     position: relative;
     /* Fade edges */
     -webkit-mask-image: linear-gradient(to right,
@@ -22,10 +21,13 @@
 
 /* ── Colour Variants ───────────────────────────────────────── */
 
-/* Primary: solid accent background */
+/* Primary: dark ink strip */
 .marquee-bar--primary {
-    background-color: var(--color-primary);
-    color: white;
+    background-color: var(--color-ink);
+    color: var(--color-ivory, #f8f6f1);
+    height: 48px;
+    display: flex;
+    align-items: center;
 }
 
 /* Accent: lighter tinted strip */
@@ -34,12 +36,18 @@
     color: var(--color-primary);
     border-top: 1px solid var(--color-border);
     border-bottom: 1px solid var(--color-border);
+    height: 48px;
+    display: flex;
+    align-items: center;
 }
 
 /* Dark: footer-toned strip */
 .marquee-bar--dark {
     background-color: var(--color-footer-bg);
     color: var(--color-footer-text);
+    height: 48px;
+    display: flex;
+    align-items: center;
 }
 
 /* ── Scrolling Track ───────────────────────────────────────── */
@@ -49,6 +57,7 @@
     white-space: nowrap;
     animation: marquee-scroll linear infinite;
     will-change: transform;
+    align-items: center;
 }
 
 .marquee-track--reverse {
@@ -87,6 +96,7 @@
     align-items: center;
     gap: 10px;
     padding: 0 28px;
+    font-family: var(--font-body);
     font-size: var(--font-sm);
     font-weight: 700;
     text-transform: uppercase;
@@ -104,8 +114,17 @@
     flex-shrink: 0;
 }
 
+/* Editorial gold divider */
 .marquee-divider {
-    font-size: 0.55em;
-    opacity: 0.5;
+    font-size: 0.7em;
+    opacity: 0.4;
     flex-shrink: 0;
+    color: var(--color-gold);
+    font-weight: 300;
+}
+
+/* Override divider color on light accent bar to use primary */
+.marquee-bar--accent .marquee-divider {
+    color: var(--color-primary);
+    opacity: 0.3;
 }

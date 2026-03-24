@@ -7,7 +7,7 @@
  */
 
 import { useState } from 'react';
-import { HiPhone, HiMail, HiLocationMarker, HiCheckCircle } from 'react-icons/hi';
+import { LuPhone, LuMail, LuMapPin, LuCircleCheckBig } from 'react-icons/lu';
 import { contactInfo } from '../data';
 import '../styles/Contact.css';
 
@@ -50,11 +50,12 @@ function Contact() {
                 setIsSubmitted(true);
                 setIsLoading(false);
             } else {
-                throw new Error('Failed to send email');
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || 'Failed to send email');
             }
         } catch (error) {
             console.error('Error sending message:', error);
-            alert('Failed to send message. Please try again later.');
+            alert(`Error: ${error.message}. If you are developing locally, please ensure you are running 'vercel dev'.`);
             setIsLoading(false);
         }
     };
@@ -88,13 +89,12 @@ function Contact() {
                             <div className="contact-details">
                                 <div className="contact-item">
                                     <div className="contact-icon">
-                                        <HiPhone />
+                                        <LuPhone />
                                     </div>
                                     <div className="contact-item-content">
                                         <h4>Call Us</h4>
                                         <p>{contactInfo.phone1}</p>
-                                        <p>{contactInfo.phone2}</p>
-                                        <p style={{ fontSize: 'var(--font-xs)', color: 'var(--color-secondary)' }}>
+                                        <p style={{ fontSize: 'var(--font-xs)', color: 'rgba(255,255,255,0.5)', marginTop: '4px' }}>
                                             Calling Time: {contactInfo.callingTime}
                                         </p>
                                     </div>
@@ -102,7 +102,7 @@ function Contact() {
 
                                 <div className="contact-item">
                                     <div className="contact-icon">
-                                        <HiMail />
+                                        <LuMail />
                                     </div>
                                     <div className="contact-item-content">
                                         <h4>Email Us</h4>
@@ -112,108 +112,117 @@ function Contact() {
 
                                 <div className="contact-item">
                                     <div className="contact-icon">
-                                        <HiLocationMarker />
+                                        <LuMapPin />
                                     </div>
                                     <div className="contact-item-content">
-                                        <h4>Godown Address</h4>
+                                        <h4>Shop Address</h4>
                                         <p>{contactInfo.address}</p>
-                                        <p style={{ fontSize: 'var(--font-xs)', color: 'var(--color-secondary)', marginTop: '4px' }}>
+                                        <p style={{ fontSize: 'var(--font-xs)', color: 'rgba(255,255,255,0.5)', marginTop: '4px' }}>
                                             Shop Time: {contactInfo.shopTime}
                                         </p>
                                     </div>
                                 </div>
-
-                                <div className="contact-item">
-                                    <div className="contact-icon">
-                                        <HiLocationMarker />
-                                    </div>
-                                    <div className="contact-item-content">
-                                        <h4>Factory Address</h4>
-                                        <p>{contactInfo.factoryAddress}</p>
-                                    </div>
-                                </div>
                             </div>
+
+                            <a
+                                href="https://maps.app.goo.gl/d7voPNq6yXZwe8L68"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="maps-link"
+                            >
+                                View on Google Maps →
+                            </a>
                         </div>
 
                         {/* Contact Form or Success Message */}
                         {!isSubmitted ? (
                             <div className="contact-form">
-                                <h3>Send Us Your Requirement</h3>
+                                <h3>Send Your Requirement</h3>
                                 <form onSubmit={handleSubmit}>
                                     {/* Name and Business Name */}
                                     <div className="form-grid">
                                         <div className="form-group">
-                                            <label htmlFor="name" className="form-label">Your Name</label>
-                                            <input
-                                                type="text"
-                                                id="name"
-                                                name="name"
-                                                className="form-input"
-                                                value={formData.name}
-                                                onChange={handleChange}
-                                                required
-                                                placeholder="John Doe"
-                                            />
+                                            <div className="form-field">
+                                                <input
+                                                    type="text"
+                                                    id="name"
+                                                    name="name"
+                                                    className="form-input"
+                                                    value={formData.name}
+                                                    onChange={handleChange}
+                                                    required
+                                                    placeholder=" "
+                                                />
+                                                <label htmlFor="name" className="form-label">Your Name</label>
+                                            </div>
                                         </div>
 
                                         <div className="form-group">
-                                            <label htmlFor="businessName" className="form-label">Business Name</label>
-                                            <input
-                                                type="text"
-                                                id="businessName"
-                                                name="businessName"
-                                                className="form-input"
-                                                value={formData.businessName}
-                                                onChange={handleChange}
-                                                required
-                                                placeholder="Hotel / Shop Name"
-                                            />
+                                            <div className="form-field">
+                                                <input
+                                                    type="text"
+                                                    id="businessName"
+                                                    name="businessName"
+                                                    className="form-input"
+                                                    value={formData.businessName}
+                                                    onChange={handleChange}
+                                                    required
+                                                    placeholder=" "
+                                                />
+                                                <label htmlFor="businessName" className="form-label">Business Name</label>
+                                            </div>
                                         </div>
                                     </div>
 
                                     {/* Phone and Email */}
                                     <div className="form-grid">
                                         <div className="form-group">
-                                            <label htmlFor="phone" className="form-label">Phone Number</label>
-                                            <input
-                                                type="tel"
-                                                id="phone"
-                                                name="phone"
-                                                className="form-input"
-                                                value={formData.phone}
-                                                onChange={handleChange}
-                                                required
-                                                placeholder="+91 00000 00000"
-                                            />
+                                            <div className="form-field">
+                                                <input
+                                                    type="tel"
+                                                    id="phone"
+                                                    name="phone"
+                                                    className="form-input"
+                                                    value={formData.phone}
+                                                    onChange={handleChange}
+                                                    required
+                                                    placeholder=" "
+                                                />
+                                                <label htmlFor="phone" className="form-label">Phone Number</label>
+                                            </div>
                                         </div>
 
                                         <div className="form-group">
-                                            <label htmlFor="email" className="form-label">Email Address</label>
-                                            <input
-                                                type="email"
-                                                id="email"
-                                                name="email"
-                                                className="form-input"
-                                                value={formData.email}
-                                                onChange={handleChange}
-                                                required
-                                                placeholder="business@example.com"
-                                            />
+                                            <div className="form-field">
+                                                <input
+                                                    type="email"
+                                                    id="email"
+                                                    name="email"
+                                                    className="form-input"
+                                                    value={formData.email}
+                                                    onChange={handleChange}
+                                                    required
+                                                    placeholder=" "
+                                                />
+                                                <label htmlFor="email" className="form-label">Email Address</label>
+                                            </div>
                                         </div>
                                     </div>
 
                                     {/* Message */}
                                     <div className="form-group">
-                                        <label htmlFor="message" className="form-label">Bulk Requirement Details</label>
-                                        <textarea
-                                            id="message"
-                                            name="message"
-                                            className="form-textarea"
-                                            value={formData.message}
-                                            onChange={handleChange}
-                                            required
-                                            placeholder="Tell us about your bulk requirements..."
-                                        />
+                                        <div className="form-field">
+                                            <textarea
+                                                id="message"
+                                                name="message"
+                                                className="form-textarea"
+                                                value={formData.message}
+                                                onChange={handleChange}
+                                                required
+                                                placeholder=" "
+                                            />
+                                            <label htmlFor="message" className="form-label form-label--textarea">Bulk Requirement Details</label>
+                                        </div>
                                     </div>
 
                                     {/* Submit Button */}
@@ -229,7 +238,7 @@ function Contact() {
                         ) : (
                             <div className="success-message">
                                 <div className="success-icon">
-                                    <HiCheckCircle />
+                                    <LuCircleCheckBig />
                                 </div>
                                 <h3>Thank You!</h3>
                                 <p>We will contact you shortly regarding your bulk order requirement.</p>
