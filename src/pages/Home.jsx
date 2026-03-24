@@ -156,8 +156,8 @@ function Home() {
                         >
                             <div className="hero-product-label">Handwash Liquid</div>
                             <img
-                                src="/products/handwash-liquid-big 1.png"
-                                alt="DK Handwash Liquid"
+                                src="/products/toilet-clener-500ml.png"
+                                alt="Toilet Cleaner"
                                 className="hero-bottle"
                                 draggable={false}
                             />

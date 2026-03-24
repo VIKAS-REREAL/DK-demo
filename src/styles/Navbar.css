@@ -40,6 +40,14 @@
     border-bottom-right-radius: var(--radius-xl);
 }
 
+/* ── Page-Specific: Products Page Blur ── */
+.navbar--blur {
+    background: rgba(var(--navbar-bg-rgb), 0.5) !important;
+    backdrop-filter: blur(12px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
 .navbar-container {
     display: flex;
     justify-content: space-between;
@@ -75,34 +83,17 @@
     transform: scale(1.05);
 }
 
-.navbar-brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
+.navbar-wordmark {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    transition: filter var(--transition-base);
+    filter: brightness(0); /* Black in light mode */
 }
 
-.navbar-brand-title {
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 900;
-    color: var(--color-primary);
-    letter-spacing: -0.03em;
-    line-height: 1;
-}
-
-/* ensure brand is visible on transparent hero */
-.navbar.not-scrolled .navbar-brand-title {
-    color: var(--color-primary);
-}
-
-.navbar-brand-subtitle {
-    font-family: var(--font-body);
-    font-size: 0.6rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--color-secondary);
-    margin-top: 3px;
+/* White in dark mode */
+[data-theme="dark"] .navbar-wordmark {
+    filter: brightness(0) invert(1); 
 }
 
 /* Desktop Navigation Links */

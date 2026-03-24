@@ -61,10 +61,11 @@ function Footer({ theme, themeMode, setThemeMode, colorPalette, setColorPalette 
                                 alt="MAHAKALI Logo"
                                 className="footer-logo"
                             />
-                            <div className="footer-brand-text">
-                                <h2>MAHAKALI</h2>
-                                <p className="footer-brand-subtitle">Eco Clean Solution</p>
-                            </div>
+                            <img
+                                src="/Main_logo_word.svg"
+                                alt="MAHAKALI Eco Clean Solution"
+                                className="footer-wordmark"
+                            />
                         </div>
                         <p className="footer-description">
                             The definitive standard in hygiene supply for the Indian commercial sector.
@@ -92,31 +93,25 @@ function Footer({ theme, themeMode, setThemeMode, colorPalette, setColorPalette 
                             <li>Ahmedabad, Gujarat</li>
                         </ul>
 
-                        {/* Theme Toggle */}
+                        {/* Single Theme Toggle Button */}
                         <div className="theme-toggle-wrapper">
-                            <div className="theme-toggle-pill">
-                                <button
-                                    className={`theme-option ${themeMode === 'light' ? 'active' : ''}`}
-                                    onClick={() => handleThemeChange('light')}
-                                    aria-label="Light mode"
-                                >
-                                    <LuSun size={14} />
-                                </button>
-                                <button
-                                    className={`theme-option ${themeMode === 'dark' ? 'active' : ''}`}
-                                    onClick={() => handleThemeChange('dark')}
-                                    aria-label="Dark mode"
-                                >
-                                    <LuMoon size={14} />
-                                </button>
-                                <button
-                                    className={`theme-option ${themeMode === 'system' ? 'active' : ''}`}
-                                    onClick={() => handleThemeChange('system')}
-                                    aria-label="System mode"
-                                >
-                                    <LuMonitor size={14} />
-                                </button>
-                            </div>
+                            <button
+                                className="theme-toggle-btn"
+                                onClick={() => setThemeMode(themeMode === 'light' ? 'dark' : 'light')}
+                                aria-label={`Switch to ${themeMode === 'light' ? 'dark' : 'light'} mode`}
+                            >
+                                {themeMode === 'light' ? (
+                                    <>
+                                        <LuMoon size={18} />
+                                        <span>Go Dark</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <LuSun size={18} />
+                                        <span>Go Light</span>
+                                    </>
+                                )}
+                            </button>
                         </div>
                     </div>
                 </div>

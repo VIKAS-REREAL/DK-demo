@@ -53,7 +53,6 @@
     width: 48px;
     height: 48px;
     object-fit: contain;
-    filter: brightness(0) invert(1);
 }
 
 .footer-brand-text {
@@ -61,25 +60,16 @@
     flex-direction: column;
 }
 
-.footer-brand h2 {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 900;
-    color: white;
-    margin-bottom: 0;
-    letter-spacing: -0.03em;
-    line-height: 1;
+.footer-wordmark {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+    transition: filter var(--transition-base);
+    filter: brightness(1); /* Black in light mode */
 }
 
-.footer-brand-subtitle {
-    font-family: var(--font-body);
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--color-gold);
-    margin-top: 4px;
-}
+/* White in dark mode */
+
 
 .footer-description {
     font-family: var(--font-body);
@@ -121,44 +111,40 @@
     color: white;
 }
 
-/* ── Theme Toggle Pill ── */
+/* ── Single Theme Toggle Button ── */
 .theme-toggle-wrapper {
     margin-top: var(--space-md);
 }
 
-.theme-toggle-pill {
+.theme-toggle-btn {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    background-color: rgba(255, 255, 255, 0.07);
-    padding: 4px;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 8px 20px;
     border-radius: var(--radius-full);
-    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.3);
-    transition: background-color var(--transition-base);
-}
-
-.theme-option {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background-color: transparent;
-    color: rgba(255, 255, 255, 0.4);
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: all var(--transition-base);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.theme-option:hover {
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.theme-option.active {
+.theme-toggle-btn:hover {
     background-color: var(--color-gold);
     color: var(--color-ink);
-    box-shadow: 0 1px 6px rgba(184, 154, 78, 0.4);
+    border-color: var(--color-gold);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold);
+}
+
+.theme-toggle-btn span {
+    line-height: 1;
 }
 
 /* ── Palette Selector ── */
@@ -265,11 +251,6 @@
 
     .theme-toggle-wrapper {
         margin-top: var(--space-sm);
-    }
-
-    .theme-option {
-        width: 26px;
-        height: 26px;
     }
 
     .palette-selector-wrapper {

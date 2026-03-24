@@ -85,44 +85,58 @@ function Products() {
         }, 350);
     };
 
+    // Add scroll tracking for the blur effect
+    const [scrollY, setScrollY] = useState(0);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrollY(window.scrollY);
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    // Dynamic blur based on scroll (up to 20px)
+    const blurAmount = Math.min(scrollY / 15, 20);
+    const opacityAmount = Math.max(1 - scrollY / 600, 0);
+
     return (
         <div className="products-page">
-            <div className="container">
-                {/* Page Header */}
-                <div className="products-header">
-                    <div className="products-header-left">
-                        <span className="products-badge">Product Catalog</span>
-                        <h1 className="products-title">The DK Range</h1>
-                        <p className="products-description">
-                            Premium hygiene solutions engineered for commercial and household excellence.
-                            Available in bulk quantities for wholesale distribution.
-                        </p>
-                    </div>
-                    <div className="products-header-right" aria-hidden="true">
-                        <div className="products-header-thumbnails">
-                            {products.slice(0, 3).map((p, i) => (
-                                <div key={i} className="products-header-thumb">
-                                    <img src={p.image} alt={p.name} />
-                                </div>
-                            ))}
+            {/* Dynamic Hero Section with Background */}
+            <div className="products-page-hero">
+                <div
+                    className="products-page-hero-bg"
+                    style={{
+                        backgroundImage: `url('/bg-productpage.jpeg')`,
+                        filter: `blur(${blurAmount}px)`,
+                        transform: `scale(${1 + scrollY / 2000})`, // Subtle zoom out
+                        opacity: opacityAmount
+                    }}
+                />
+                <div className="container">
+                    <div className="products-header" style={{ opacity: opacityAmount }}>
+                        <div className="products-header-left">
+                            <h1 className="products-title">The DK Range</h1>
+                            <p className="products-description">
+                                Premium hygiene solutions engineered for commercial and household excellence.
+                                Available in bulk quantities for wholesale distribution.
+                            </p>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                {/* Products Grid */}
+            <div className="container">
                 <div className="products-grid">
                     {products.map((product, index) => {
-                        const inView = visibleCards.has(product.id);
-                        // Determine featured card: card 3 in each group of 6 (0-indexed: indices 2, 8, 14...)
-                        const groupPos = index % 6;
-                        const isFeatured = groupPos === 2;
-
                         return (
                             <div
                                 key={product.id}
-                                className={`product-card ${isFeatured ? 'product-card--featured' : ''}`}
+                                className="product-card"
                                 data-product-id={product.id}
                                 ref={(el) => registerCard(el, product.id)}
+                                onClick={() => openModal(product, product.id)}
+                                style={{ cursor: 'pointer' }}
                             >
                                 {/* Product Image */}
                                 <div className="product-image-wrapper">
@@ -131,9 +145,6 @@ function Products() {
                                         alt={`${product.name} ${product.variant} - ${product.brand} brand`}
                                         className="product-image"
                                     />
-                                    {isFeatured && product.category && (
-                                        <span className="product-ghost-label">{product.category}</span>
-                                    )}
                                     {/* Brand Badge */}
                                     <div className="product-badge">
                                         Brand: {product.brand}
@@ -173,20 +184,12 @@ function Products() {
                                         </div>
 
                                         <div className="product-actions">
-                                            <button
-                                                className="product-details-btn"
-                                                onClick={() => openModal(product, product.id)}
-                                                aria-label={`View details of ${product.name}`}
-                                            >
-                                                <LuPlus />
-                                            </button>
-
                                             <Link
                                                 to="/contact"
-                                                className="product-enquiry"
-                                                aria-label={`Enquire about ${product.name}`}
+                                                className="btn-learn-more"
+                                                onClick={(e) => e.stopPropagation()}
                                             >
-                                                <LuArrowRight />
+                                                Order
                                             </Link>
                                         </div>
                                     </div>

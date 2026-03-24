@@ -32,8 +32,8 @@ function ScrollToTop({ lenis }) {
 }
 
 function App() {
-    const [theme, setTheme] = useState('light');
-    const [themeMode, setThemeMode] = useState('system');
+    const [theme, setTheme] = useState('dark');
+    const [themeMode, setThemeMode] = useState('dark');
     const [colorPalette, setColorPalette] = useState('blue');
     const lenisRef = useRef(null);
     const footerRef = useRef(null);
@@ -64,7 +64,7 @@ function App() {
 
     // Initialize theme and palette from localStorage
     useEffect(() => {
-        const savedMode = localStorage.getItem('themeMode') || 'system';
+        const savedMode = localStorage.getItem('themeMode') || 'dark';
         const overridePalette = 'blue'; // user explicitly asked for blue only
         setThemeMode(savedMode);
         applyTheme(savedMode);

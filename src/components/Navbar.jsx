@@ -37,9 +37,11 @@ function Navbar() {
         { name: 'Contact', path: '/contact' }
     ];
 
+    const isProductsPage = location.pathname === '/products';
+
     return (
         <>
-            <nav className={`navbar ${isScrolled ? 'scrolled' : 'not-scrolled'}`}>
+            <nav className={`navbar ${isScrolled ? 'scrolled' : 'not-scrolled'} ${isProductsPage ? 'navbar--blur' : ''}`}>
                 <div className="navbar-container">
                     {/* Brand Logo - MAHAKALI must always be dominant */}
                     <Link to="/" className="navbar-brand">
@@ -48,10 +50,11 @@ function Navbar() {
                             alt="MAHAKALI Logo"
                             className="navbar-logo"
                         />
-                        <div className="navbar-brand-text">
-                            <span className="navbar-brand-title">MAHAKALI</span>
-                            <span className="navbar-brand-subtitle">Eco Clean Solution</span>
-                        </div>
+                        <img
+                            src="/Main_logo_word.svg"
+                            alt="MAHAKALI Eco Clean Solution"
+                            className="navbar-wordmark"
+                        />
                     </Link>
 
                     {/* Desktop Menu */}
