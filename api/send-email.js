@@ -59,7 +59,7 @@ export default async function handler(request, response) {
         // Send the email
         const data = await resend.emails.send({
             from: 'Mahakali Eco <onboarding@resend.dev>', // Use validated domain or resend default for testing
-            to: ['Dkproducts19@gmail.com'], // Send to the account owner (CHANGE THIS TO YOUR EMAIL IN PROD)
+            to: [process.env.CONTACT_EMAIL || 'dkproducts19@gmail.com'], // Updated to use env variable or fallback
             subject: subject,
             html: htmlContent,
             reply_to: email, // Allow replying directly to the sender
@@ -68,6 +68,9 @@ export default async function handler(request, response) {
         return response.status(200).json({ success: true, data });
     } catch (error) {
         console.error('Resend Error:', error);
-        return response.status(500).json({ error: 'Failed to send email', details: error.message });
+        return response.status(500).json({ 
+            error: error.message || 'Failed to send email', 
+            details: error.data || error 
+        });
     }
 }
